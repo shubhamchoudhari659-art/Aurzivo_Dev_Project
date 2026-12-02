@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
 import {afterEach, test} from 'node:test';
+import {readFile} from 'node:fs/promises';
 import {onRequest as contactFunction} from '../functions/api/contact.js';
 import {onRequest as chatFunction} from '../functions/api/chat.js';
+import worker from '../worker.js';
 
 const originalFetch = globalThis.fetch;
+const workerConfig = JSON.parse(await readFile(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
 
 afterEach(() => {
   globalThis.fetch = originalFetch;
@@ -73,4 +76,31 @@ test('Cloudflare API functions enforce the request body size limit', async () =>
   });
 
   assert.equal(response.status, 413);
+});
+
+test('Cloudflare Worker routes API requests before the SPA asset fallback', async () => {
+  let assetRequested = false;
+  const response = await worker.fetch(
+    new Request('https://aurzivo.test/api/chat'),
+    {ASSETS: {fetch: async () => {
+      assetRequested = true;
+      return new Response('site asset');
+    }}},
+  );
+
+  assert.equal(response.status, 405);
+  assert.match(response.headers.get('Content-Type'), /application\/json/);
+  assert.equal((await response.json()).error, 'Only POST requests are accepted.');
+  assert.equal(assetRequested, false);
+  assert.deepEqual(workerConfig.assets.run_worker_first, ['/api/*']);
+});
+
+test('Cloudflare Worker serves non-API requests through static assets', async () => {
+  const response = await worker.fetch(
+    new Request('https://aurzivo.test/'),
+    {ASSETS: {fetch: async () => new Response('site asset')}},
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(await response.text(), 'site asset');
 });

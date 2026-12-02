@@ -67,6 +67,12 @@ Vercel is the default deployment target because it supports this Vite site and t
 
 For the full website launch, set `VITE_COMING_SOON=false` in Vercel's build environment and redeploy. This does not require changing DNS; the homepage and its original SEO metadata return while the SEO route files and sitemap remain unchanged.
 
+### Cloudflare Workers (current `aurzivo-dev-project`)
+
+The Cloudflare Worker serves the generated `dist/` assets and routes `/api/chat` and `/api/contact` through `worker.js` before the single-page-app fallback. `wrangler.jsonc` configures this routing and keeps dashboard variables during deploy.
+
+For a Git-connected Workers Build, use the `main` branch and build command `npm run build && npx wrangler deploy`. Add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GEMINI_API_KEY`, and optionally `GEMINI_MODEL` as Worker secrets/variables. Keep API keys out of `VITE_*` variables. If deploying from a local machine, install/configure Wrangler and deploy only after checking the selected Cloudflare account and Worker name.
+
 ### Cloudflare Pages (Free plan)
 
 The project also supports Cloudflare Pages. The generated `dist/_redirects` preserves direct access to every SEO route, while `functions/api/` adapts the existing enquiry and chat handlers to Pages Functions. The Vercel handlers and `vercel.json` remain available.
