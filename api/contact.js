@@ -10,7 +10,9 @@ function escapeHtml(value) {
   })[character]);
 }
 
-export default async function handler(req, res) {
+export default async function handler(req, res, environment) {
+  const runtimeEnv = environment || process.env;
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return respond(res, 405, {error: 'Only POST requests are accepted.'});
@@ -44,9 +46,9 @@ export default async function handler(req, res) {
     return respond(res, 400, {error: 'Please provide a name, valid email if supplied, enquiry type, and message.'});
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  const to = process.env.CONTACT_TO_EMAIL;
+  const apiKey = runtimeEnv.RESEND_API_KEY;
+  const from = runtimeEnv.CONTACT_FROM_EMAIL;
+  const to = runtimeEnv.CONTACT_TO_EMAIL;
 
   if (!apiKey || !from || !to) {
     return respond(res, 503, {error: 'Enquiry email is not configured yet. Please contact AURZIVO on WhatsApp.'});

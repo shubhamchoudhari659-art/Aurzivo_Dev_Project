@@ -67,7 +67,21 @@ Vercel is the default deployment target because it supports this Vite site and t
 
 For the full website launch, set `VITE_COMING_SOON=false` in Vercel's build environment and redeploy. This does not require changing DNS; the homepage and its original SEO metadata return while the SEO route files and sitemap remain unchanged.
 
-If deploying somewhere else, confirm that the host supports Node.js functions for `/api/contact` and `/api/chat` or adapt these two endpoints to that host's function format. Never put API keys in `VITE_*` variables or commit `.env`.
+### Cloudflare Pages (Free plan)
+
+The project also supports Cloudflare Pages. The generated `dist/_redirects` preserves direct access to every SEO route, while `functions/api/` adapts the existing enquiry and chat handlers to Pages Functions. The Vercel handlers and `vercel.json` remain available.
+
+1. Create a Cloudflare Pages project from the GitHub repository. Set the build command to `npm run build` and the output directory to `dist`.
+2. Add `VITE_COMING_SOON=true` as a build variable. Add `VITE_GOOGLE_SITE_VERIFICATION` and `VITE_GA_MEASUREMENT_ID` only if needed.
+3. Add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GEMINI_API_KEY`, and optionally `GEMINI_MODEL` as Pages Function environment variables. Keep secret keys out of `VITE_*` variables.
+4. Test the `pages.dev` preview: open the SEO routes directly and verify the enquiry form and chatbot before connecting the custom domain.
+5. Connect `aurzivo.com` only after reviewing the existing DNS records. Keep email-related MX, SPF, and DKIM records intact; no DNS changes are made by this project.
+
+Cloudflare Pages Free includes up to 500 builds per month. Pages Functions share the Workers Free quota (100,000 requests per day, with CPU limits). Resend and Gemini have separate provider quotas or charges. Check current [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).
+
+For the full website launch, set `VITE_COMING_SOON=false` in the selected host's build environment and redeploy. This preserves the SEO route files and sitemap.
+
+If deploying somewhere else, confirm that the host supports the required `/api/contact` and `/api/chat` functions or adapt the endpoints to that host's function format. Never put API keys in `VITE_*` variables or commit `.env`.
 
 ## WhatsApp
 

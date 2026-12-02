@@ -32,7 +32,9 @@ function getFaqReply(question) {
   return `I can help with basic questions about AURZIVO services, solar enquiries, pricing enquiries, and contact details. For anything else, email ${CONTACT_EMAIL} or send a message through the contact form.`;
 }
 
-export default async function handler(req, res) {
+export default async function handler(req, res, environment) {
+  const runtimeEnv = environment || process.env;
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return respond(res, 405, {error: 'Only POST requests are accepted.'});
@@ -68,13 +70,13 @@ export default async function handler(req, res) {
     return respond(res, 400, {error: 'Please send a question to continue the conversation.'});
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = runtimeEnv.GEMINI_API_KEY;
   if (!apiKey) {
     const question = contents[contents.length - 1].parts[0].text;
     return respond(res, 200, {reply: getFaqReply(question), mode: 'faq'});
   }
 
-  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+  const model = runtimeEnv.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   let providerResponse;
   try {
     providerResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {

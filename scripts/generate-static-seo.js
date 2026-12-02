@@ -91,6 +91,12 @@ for (const page of pages.filter(({path}) => path !== '/')) {
   await writeFile(resolve(pageDirectory, 'index.html'), renderPage(page), 'utf8');
 }
 
+const cloudflareRedirects = pages
+  .filter(({path}) => path !== '/')
+  .map(({path}) => `${path} ${path}/index.html 200`)
+  .join('\n');
+await writeFile(resolve(outputDirectory, '_redirects'), `${cloudflareRedirects}\n`, 'utf8');
+
 await writeFile(resolve(outputDirectory, '404.html'), renderPage(SEO_PAGES.notFound), 'utf8');
 
 console.log(`Generated static SEO documents for ${pages.length} routes and a noindex 404 page.`);
