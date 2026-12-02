@@ -15,7 +15,7 @@ function initialForm(variant) {
     propertyType: '',
     capacity: '',
     message: '',
-    companyWebsite: '',
+    faxNumber: '',
   };
 }
 
@@ -167,7 +167,7 @@ export default function EnquiryForm({variant = 'general', title, eyebrow = 'STAR
       </label>
       <label className="honeypot" aria-hidden="true">
         Leave this field blank
-        <input name="companyWebsite" value={form.companyWebsite} onChange={updateField} tabIndex="-1" autoComplete="off" />
+        <input name="faxNumber" value={form.faxNumber} onChange={updateField} tabIndex="-1" autoComplete="off" />
       </label>
       <button className="button button-green submit-button" type="submit" disabled={submitting}>
         {submitting ? 'Sending…' : solar ? 'Get Solar Quote' : 'Send Enquiry'} <ArrowUpRight size={17} aria-hidden="true" />

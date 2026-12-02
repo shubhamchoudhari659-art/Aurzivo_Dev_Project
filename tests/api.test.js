@@ -38,6 +38,35 @@ test('contact endpoint rejects invalid enquiry details', async () => {
   assert.equal(res.statusCode, 400);
 });
 
+test('contact endpoint rejects honeypot submissions without sending email', async () => {
+  process.env.RESEND_API_KEY = 'test-key';
+  process.env.CONTACT_FROM_EMAIL = 'AURZIVO <website@example.com>';
+  process.env.CONTACT_TO_EMAIL = 'inbox@example.com';
+  let sendCount = 0;
+  globalThis.fetch = async () => {
+    sendCount += 1;
+    return {ok: true};
+  };
+
+  for (const honeypotField of ['faxNumber', 'companyWebsite']) {
+    const res = response();
+    await contactHandler({
+      method: 'POST',
+      body: {
+        name: 'Customer',
+        email: 'customer@example.com',
+        service: 'Website',
+        message: 'Please contact me.',
+        [honeypotField]: 'filled',
+      },
+    }, res);
+
+    assert.equal(res.statusCode, 400);
+    assert.match(res.body.error, /Unable to process this enquiry/);
+  }
+  assert.equal(sendCount, 0);
+});
+
 test('contact endpoint sends a complete enquiry to the configured mailbox', async () => {
   process.env.RESEND_API_KEY = 'test-key';
   process.env.CONTACT_FROM_EMAIL = 'AURZIVO <website@example.com>';

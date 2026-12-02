@@ -28,7 +28,7 @@ export default async function handler(req, res, environment) {
     throw error;
   }
 
-  if (cleanText(body.companyWebsite, 200)) {
+  if (cleanText(body.faxNumber, 200) || cleanText(body.companyWebsite, 200)) {
     return respond(res, 400, {error: 'Unable to process this enquiry.'});
   }
 
