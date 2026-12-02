@@ -1,0 +1,21 @@
+{
+  "rewrites": [
+    {"source": "/digital", "destination": "/digital/index.html"},
+    {"source": "/energy", "destination": "/energy/index.html"},
+    {"source": "/about", "destination": "/about/index.html"},
+    {"source": "/work", "destination": "/work/index.html"},
+    {"source": "/contact", "destination": "/contact/index.html"},
+    {"source": "/insights", "destination": "/insights/index.html"},
+    {"source": "/insights/business-website-cost", "destination": "/insights/business-website-cost/index.html"},
+    {"source": "/insights/ai-automation-small-business", "destination": "/insights/ai-automation-small-business/index.html"},
+    {"source": "/insights/professional-business-website", "destination": "/insights/professional-business-website/index.html"},
+    {"source": "/insights/choose-digital-marketing-agency", "destination": "/insights/choose-digital-marketing-agency/index.html"},
+    {"source": "/insights/software-test-automation", "destination": "/insights/software-test-automation/index.html"},
+    {"source": "/insights/rooftop-solar-benefits-pune", "destination": "/insights/rooftop-solar-benefits-pune/index.html"},
+    {"source": "/insights/choose-solar-system-capacity", "destination": "/insights/choose-solar-system-capacity/index.html"},
+    {"source": "/insights/3kw-vs-5kw-solar-system", "destination": "/insights/3kw-vs-5kw-solar-system/index.html"},
+    {"source": "/insights/on-grid-vs-off-grid-solar", "destination": "/insights/on-grid-vs-off-grid-solar/index.html"},
+    {"source": "/insights/solar-installation-process-maharashtra", "destination": "/insights/solar-installation-process-maharashtra/index.html"},
+    {"source": "/insights/solar-subsidy-eligibility-guide", "destination": "/insights/solar-subsidy-eligibility-guide/index.html"}
+  ]
+}

@@ -1,0 +1,60 @@
+import {AnimatePresence, motion} from 'framer-motion';
+import {Route, Routes, useLocation} from 'react-router-dom';
+import ChatWidget from './components/ChatWidget.jsx';
+import Footer from './components/Footer.jsx';
+import GoogleAnalytics from './components/GoogleAnalytics.jsx';
+import Header from './components/Header.jsx';
+import WhatsAppButton from './components/WhatsAppButton.jsx';
+import {isComingSoonEnabled} from './data/comingSoon.js';
+import About from './pages/About.jsx';
+import Contact from './pages/Contact.jsx';
+import ComingSoon from './pages/ComingSoon.jsx';
+import Digital from './pages/Digital.jsx';
+import Energy from './pages/Energy.jsx';
+import Home from './pages/Home.jsx';
+import InsightArticle from './pages/InsightArticle.jsx';
+import Insights from './pages/Insights.jsx';
+import NotFound from './pages/NotFound.jsx';
+import Portfolio from './pages/Portfolio.jsx';
+
+export default function App() {
+  const location = useLocation();
+  const isComingSoonHome = isComingSoonEnabled(import.meta.env.VITE_COMING_SOON) && location.pathname === '/';
+
+  return (
+    <>
+      <GoogleAnalytics />
+      {isComingSoonHome ? (
+        <ComingSoon />
+      ) : (
+        <>
+          <Header />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={location.pathname}
+              initial={{opacity: 0, y: 8}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -6}}
+              transition={{duration: 0.18}}
+            >
+              <Routes location={location}>
+                <Route path="/" element={<Home />} />
+                <Route path="/digital" element={<Digital />} />
+                <Route path="/energy" element={<Energy />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/work" element={<Portfolio />} />
+                <Route path="/insights" element={<Insights />} />
+                <Route path="/insights/:slug" element={<InsightArticle />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </motion.div>
+          </AnimatePresence>
+          <Footer />
+          <WhatsAppButton />
+          <ChatWidget />
+        </>
+      )}
+    </>
+  );
+}

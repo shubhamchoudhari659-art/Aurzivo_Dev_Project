@@ -1,0 +1,43 @@
+import {ArrowRight, Code2} from 'lucide-react';
+import {Link} from 'react-router-dom';
+import PageHero from '../components/PageHero.jsx';
+import SEO from '../components/SEO.jsx';
+import ServiceCard from '../components/ServiceCard.jsx';
+import {digitalCategories} from '../data/services.js';
+import {SEO_PAGES} from '../data/seoPages.js';
+
+export default function Digital() {
+  return (
+    <>
+      <SEO {...SEO_PAGES.digital} />
+      <PageHero
+        eyebrow="AURZIVO DIGITAL"
+        title="Ideas into"
+        highlight="digital reality."
+        description="From websites and AI automation to creative media, marketing and IT solutions — we welcome remote project enquiries from businesses across India and internationally."
+        image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85"
+      >
+        <div className="page-hero-actions"><Link className="button button-green" to="/contact">Discuss a project <ArrowRight size={16} /></Link><span><Code2 size={17} /> Remote projects across India &amp; internationally</span></div>
+      </PageHero>
+      <main className="catalog-page">
+        <div className="container catalog-intro"><p className="eyebrow eyebrow-dark"><span /> Digital services</p><h2>Choose what you need.<br /><span>We’ll help with the next step.</span></h2><p>Browse our service areas and send an enquiry directly on WhatsApp. Remote project enquiries are welcome from across India and international markets; each project is scoped around its requirements.</p></div>
+        {digitalCategories.map((category, index) => {
+          const Icon = category.icon;
+          return (
+            <section className={`service-category${index % 2 ? ' category-muted' : ''}`} key={category.title} id={`digital-${index + 1}`}>
+              <div className="container">
+                <div className="category-banner">
+                  <img className="category-banner-image" src={category.image} alt="" loading="lazy" />
+                  <div className="category-banner-shade" />
+                  <div className="category-heading"><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><div><p>0{index + 1} / DIGITAL</p><h2>{category.title}</h2><span>{category.description}</span></div></div>
+                </div>
+                <div className="service-grid">{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, category.icon]} category={category.title} division="DIGITAL" />)}</div>
+              </div>
+            </section>
+          );
+        })}
+      </main>
+      <section className="page-bottom-cta"><div className="container"><h2>Have a digital project in mind?</h2><p>Tell us about your goals and we’ll discuss a practical way forward.</p><Link className="button button-green" to="/contact">Get a project quote <ArrowRight size={16} /></Link></div></section>
+    </>
+  );
+}
