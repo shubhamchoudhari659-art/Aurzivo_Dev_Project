@@ -4,7 +4,7 @@ Responsive multi-page AURZIVO website for digital services, creative media and s
 
 ## Pages
 
-- `/` — Temporary Coming Soon page by default, or the full home page when `VITE_COMING_SOON=false`.
+- `/` — Full home page in production builds. Set `VITE_COMING_SOON=true` to preview the temporary Coming Soon page during development.
 - `/digital` — Digital service categories and WhatsApp enquiry links.
 - `/energy` — Solar service categories, partner disclaimer and solar enquiry form.
 - `/about` — Company overview, mission, vision and values.
@@ -15,13 +15,13 @@ Responsive multi-page AURZIVO website for digital services, creative media and s
 Shared navigation, footer, WhatsApp button and AI assistant appear on the full website routes. While Coming Soon is enabled, its Digital and Energy cards are informational and non-clickable; their existing routes and SEO documents remain preserved for the full-site launch. Portfolio items are labelled as demo concepts until approved customer projects are available.
 Each insight article has its own canonical URL and metadata. Solar articles are general information only; confirm site-specific details with an authorized installation partner and check current scheme rules with official sources.
 
-The Coming Soon page is a reversible root-only mode. It is enabled by default; set `VITE_COMING_SOON=false` in the build environment and rebuild to restore the current homepage. Only root-page metadata changes in Coming Soon mode. Existing SEO routes, all Insights articles, sitemap, robots rules, and Vercel rewrites remain in place.
+The Coming Soon page is a reversible, root-only development preview. `npm run build` explicitly sets `VITE_COMING_SOON=false` and prerenders the full homepage for production. Existing SEO routes, all Insights articles, sitemap, robots rules, and hosting rewrites remain in place.
 
 ## Search indexing and SEO
 
 - `public/robots.txt` allows public pages to be crawled and points to `https://aurzivo.com/sitemap.xml`.
 - `public/sitemap.xml` lists the public routes and insight articles. Keep it in sync when a public route is added or removed.
-- Route-specific titles, descriptions, canonical URLs, Open Graph/Twitter cards and JSON-LD are managed by `src/components/SEO.jsx`. The build also emits static route-specific HTML head metadata for search and social crawlers.
+- Route-specific titles, descriptions, canonical URLs, Open Graph/Twitter cards and JSON-LD are shared between `src/components/SEO.jsx` and the static HTML generator. Production builds prerender route content so essential page text is available before client JavaScript runs.
 - Structured data describes AURZIVO as an Organization and its visible Digital and Energy services. It intentionally does not invent a street address, LocalBusiness listing, reviews or certifications.
 - To verify the domain in Google Search Console, set `VITE_GOOGLE_SITE_VERIFICATION` to the code Google provides, rebuild/redeploy, complete verification, and submit `https://aurzivo.com/sitemap.xml`.
 - `VITE_GA_MEASUREMENT_ID` is optional. When a real GA4 ID in `G-...` format is added, the app sends route page views. Publish an appropriate privacy notice and implement any consent controls required for your visitors and target markets before enabling it.
@@ -61,15 +61,15 @@ Without a Gemini key, the chat provides a small set of predefined FAQ answers an
 Vercel is the default deployment target because it supports this Vite site and the `/api` serverless functions in one project. `vercel.json` maps existing public routes to their generated static HTML heads; `dist/404.html` provides a noindex custom 404 response:
 
 1. Import the project repository into Vercel and select the Vite preset.
-2. Add the provider variables above in the project's settings. The temporary root Coming Soon page is enabled by default; set `VITE_COMING_SOON=true` explicitly if preferred. Add the optional Search Console and GA4 values only when ready.
+2. Add the provider variables above in the project's settings. Production builds use the full homepage; the optional `VITE_GOOGLE_SITE_VERIFICATION` and `VITE_GA_MEASUREMENT_ID` values can be added when ready.
 3. Deploy. The static site is built with `npm run build`; API handlers are deployed from `api/`.
 4. After deployment, open each public route directly, confirm its canonical/metadata, and submit the sitemap in Search Console.
 
-For the full website launch, set `VITE_COMING_SOON=false` in Vercel's build environment and redeploy. This does not require changing DNS; the homepage and its original SEO metadata return while the SEO route files and sitemap remain unchanged.
+Production builds render the full homepage and all SEO routes. This does not require changing DNS; the sitemap and route rewrites remain in place.
 
 ### Cloudflare Workers (current `aurzivo-dev-project`)
 
-The Cloudflare Worker serves the generated `dist/` assets and routes `/api/chat` and `/api/contact` through `worker.js` before the single-page-app fallback. `wrangler.jsonc` configures this routing and keeps dashboard variables during deploy.
+The Cloudflare Worker serves the generated `dist/` assets and routes `/api/chat` and `/api/contact` through `worker.js` before the single-page-app fallback. `wrangler.jsonc` configures this routing, preserves dashboard variables during deploy and sets the enquiry recipient in `CONTACT_TO_EMAIL`. Keep `CONTACT_FROM_EMAIL` on a sender domain verified with Resend.
 
 For a Git-connected Workers Build, use the `main` branch and build command `npm run build && npx wrangler deploy`. Add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GEMINI_API_KEY`, and optionally `GEMINI_MODEL` as Worker secrets/variables. Keep API keys out of `VITE_*` variables. If deploying from a local machine, install/configure Wrangler and deploy only after checking the selected Cloudflare account and Worker name.
 
@@ -78,14 +78,14 @@ For a Git-connected Workers Build, use the `main` branch and build command `npm 
 The project also supports Cloudflare Pages. The generated `dist/_redirects` preserves direct access to every SEO route, while `functions/api/` adapts the existing enquiry and chat handlers to Pages Functions. The Vercel handlers and `vercel.json` remain available.
 
 1. Create a Cloudflare Pages project from the GitHub repository. Set the build command to `npm run build` and the output directory to `dist`.
-2. Add `VITE_COMING_SOON=true` as a build variable. Add `VITE_GOOGLE_SITE_VERIFICATION` and `VITE_GA_MEASUREMENT_ID` only if needed.
+2. Add `VITE_GOOGLE_SITE_VERIFICATION` and `VITE_GA_MEASUREMENT_ID` only if needed. Production builds render the full homepage.
 3. Add `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `GEMINI_API_KEY`, and optionally `GEMINI_MODEL` as Pages Function environment variables. Keep secret keys out of `VITE_*` variables.
 4. Test the `pages.dev` preview: open the SEO routes directly and verify the enquiry form and chatbot before connecting the custom domain.
 5. Connect `aurzivo.com` only after reviewing the existing DNS records. Keep email-related MX, SPF, and DKIM records intact; no DNS changes are made by this project.
 
 Cloudflare Pages Free includes up to 500 builds per month. Pages Functions share the Workers Free quota (100,000 requests per day, with CPU limits). Resend and Gemini have separate provider quotas or charges. Check current [Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/).
 
-For the full website launch, set `VITE_COMING_SOON=false` in the selected host's build environment and redeploy. This preserves the SEO route files and sitemap.
+Production builds render the full homepage and preserve the generated SEO route files and sitemap.
 
 If deploying somewhere else, confirm that the host supports the required `/api/contact` and `/api/chat` functions or adapt the endpoints to that host's function format. Never put API keys in `VITE_*` variables or commit `.env`.
 

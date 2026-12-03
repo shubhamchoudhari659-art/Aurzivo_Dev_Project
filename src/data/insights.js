@@ -1,3 +1,54 @@
+const insightReferences = {
+  googleSeo: {
+    label: 'Google Search Central: SEO Starter Guide',
+    href: 'https://developers.google.com/search/docs/fundamentals/seo-starter-guide',
+  },
+  searchConsole: {
+    label: 'Google Search Console: Getting started',
+    href: 'https://developers.google.com/search/docs/monitor-debug/search-console-start',
+  },
+  coreWebVitals: {
+    label: 'Google Search Central: Core Web Vitals',
+    href: 'https://developers.google.com/search/docs/appearance/core-web-vitals',
+  },
+  wcag: {
+    label: 'W3C: WCAG 2.2 quick reference',
+    href: 'https://www.w3.org/WAI/WCAG22/quickref/',
+  },
+  aiRisk: {
+    label: 'NIST: AI Risk Management Framework',
+    href: 'https://www.nist.gov/itl/ai-risk-management-framework',
+  },
+  adsPolicy: {
+    label: 'Google Ads: Third-party policies',
+    href: 'https://support.google.com/adspolicy/answer/6086450?hl=en',
+  },
+  playwright: {
+    label: 'Playwright: Introduction to end-to-end testing',
+    href: 'https://playwright.dev/docs/intro',
+  },
+  selenium: {
+    label: 'Selenium: WebDriver documentation',
+    href: 'https://www.selenium.dev/documentation/webdriver/',
+  },
+  solarPortal: {
+    label: 'National Portal for Rooftop Solar',
+    href: 'https://pmsuryaghar.gov.in/',
+  },
+  mnreSolar: {
+    label: 'Ministry of New and Renewable Energy: Solar',
+    href: 'https://mnre.gov.in/solar/',
+  },
+  msedcl: {
+    label: 'MSEDCL (Mahavitaran) consumer portal',
+    href: 'https://www.mahadiscom.in/',
+  },
+  doeSolar: {
+    label: 'U.S. Department of Energy: Homeowner’s Guide to Solar',
+    href: 'https://www.energy.gov/cmei/systems/homeowners-guide-solar',
+  },
+};
+
 export const insightPosts = [
   {
     slug: 'business-website-cost',
@@ -5,8 +56,17 @@ export const insightPosts = [
     category: 'Websites & Software',
     excerpt: 'Understand the scope, features and ongoing costs that shape a website project before requesting a quote.',
     description: 'Learn what affects business website costs, from page count and custom features to content, hosting and ongoing support.',
-    ctaPath: '/digital',
+    ctaPath: '/digital#digital-1',
     ctaLabel: 'Explore digital services',
+    checklistTitle: 'Prepare a useful website project brief',
+    checklist: ['List the pages, audiences and actions the site must support.', 'Separate launch requirements from optional integrations or later phases.', 'Ask who owns the domain, source files, content, hosting and post-launch updates.'],
+    faqs: [
+      ['What affects a business website quote most?', 'Scope is usually shaped by page types, custom functionality, content readiness, integrations, accessibility and the support agreed after launch. Ask providers to price the same written brief.'],
+      ['Can a website quote be based only on page count?', 'Page count is one input, but two pages can require very different design, data, checkout or integration work. Describe what each page needs to do.'],
+      ['Are hosting and maintenance included?', 'They may be separate. Ask who manages the domain, hosting, backups, security updates and content changes, and what each recurring fee covers.'],
+    ],
+    relatedSlugs: ['professional-business-website', 'software-test-automation'],
+    references: [insightReferences.googleSeo, insightReferences.coreWebVitals],
     sections: [
       {
         heading: 'There is no single price for every website',
@@ -37,8 +97,17 @@ export const insightPosts = [
     category: 'AI & Automation',
     excerpt: 'Find practical tasks to automate, where human review matters and how to start with a small, measurable workflow.',
     description: 'Explore practical AI automation uses for small businesses, including repetitive workflows, human review, privacy and careful pilots.',
-    ctaPath: '/digital',
+    ctaPath: '/digital#digital-2',
     ctaLabel: 'Explore digital services',
+    checklistTitle: 'Map a workflow before automating it',
+    checklist: ['Write down the trigger, input, expected output and process owner.', 'List exceptions and decisions that must remain with a person.', 'Record a baseline for time, error rate and hand-offs before a pilot.'],
+    faqs: [
+      ['Which small-business tasks are good automation candidates?', 'Start with repetitive, clearly defined work such as routing enquiries or preparing a draft summary. A stable rule-based workflow may be a better fit than AI.'],
+      ['Should AI make customer or financial decisions automatically?', 'Keep a human responsible for consequential decisions. Set review points, escalation paths and limits before connecting a tool to customer-facing workflows.'],
+      ['How can a team tell whether a pilot helped?', 'Compare the pilot with a documented baseline, including completion time, errors, exceptions and maintenance effort. Do not rely on time saved alone if quality changes.'],
+    ],
+    relatedSlugs: ['software-test-automation', 'professional-business-website'],
+    references: [insightReferences.aiRisk],
     sections: [
       {
         heading: 'Start with repetitive work',
@@ -69,8 +138,17 @@ export const insightPosts = [
     category: 'Websites & Software',
     excerpt: 'A practical website can give customers a reliable place to understand your services and choose a next step.',
     description: 'See how a professional business website can explain services, answer customer questions and make enquiry steps clear.',
-    ctaPath: '/digital',
+    ctaPath: '/digital#digital-1',
     ctaLabel: 'Explore website services',
+    checklistTitle: 'Check whether a business website answers the essentials',
+    checklist: ['Can a visitor quickly understand what the business offers and who it serves?', 'Are contact options, service boundaries and next steps accurate?', 'Can people navigate and complete the main task on a phone and with assistive technology?'],
+    faqs: [
+      ['What should a professional business website include?', 'At minimum, make the business, its current services, contact route and next step clear. Add other pages only when they help a real customer decision.'],
+      ['Why does mobile usability matter?', 'Many visitors use phones, so check readable text, clear tap targets, fast-loading pages and forms that are practical on a small screen.'],
+      ['Will a new website guarantee search traffic or leads?', 'No. A website is one part of discovery and conversion. Useful content, technical accessibility, a relevant offer and reliable follow-up also matter; results are not guaranteed.'],
+    ],
+    relatedSlugs: ['business-website-cost', 'choose-digital-marketing-agency'],
+    references: [insightReferences.googleSeo, insightReferences.wcag, insightReferences.coreWebVitals],
     sections: [
       {
         heading: 'Give customers a clear source of information',
@@ -101,8 +179,17 @@ export const insightPosts = [
     category: 'Marketing & Branding',
     excerpt: 'Use clear goals, transparent access and realistic reporting to assess whether a marketing partner is a good fit.',
     description: 'A practical guide to choosing a digital marketing agency, comparing scope, account ownership, reporting and realistic outcomes.',
-    ctaPath: '/digital',
+    ctaPath: '/digital#digital-4',
     ctaLabel: 'Explore marketing services',
+    checklistTitle: 'Use a provider comparison scorecard',
+    checklist: ['Compare written deliverables, exclusions, timelines and review points.', 'Confirm that the business retains appropriate access to its website, analytics and ad accounts.', 'Agree which metrics indicate progress and how attribution limits will be explained.'],
+    faqs: [
+      ['What should I compare when choosing an agency?', 'Compare the proposed work, relevant evidence, access and ownership terms, communication, reporting and how the provider handles uncertainty—not just a headline promise.'],
+      ['Should an agency own my advertising and analytics accounts?', 'Keep the business owner in control of core accounts and grant appropriate partner access. Put access, data and asset ownership in writing.'],
+      ['Should an agency guarantee rankings or leads?', 'Treat guaranteed outcomes cautiously. Ask for the method, assumptions, deliverables and reporting; search positions and lead volumes depend on factors outside a provider’s control.'],
+    ],
+    relatedSlugs: ['professional-business-website', 'ai-automation-small-business'],
+    references: [insightReferences.adsPolicy, insightReferences.searchConsole],
     sections: [
       {
         heading: 'Define the outcome you need',
@@ -133,8 +220,17 @@ export const insightPosts = [
     category: 'Software Quality',
     excerpt: 'Automation can repeat selected checks consistently, while exploratory and human-led testing remain important.',
     description: 'Learn where software test automation helps, what it cannot replace and how to choose checks that are worth maintaining.',
-    ctaPath: '/digital',
+    ctaPath: '/digital#digital-5',
     ctaLabel: 'Explore software testing',
+    checklistTitle: 'Choose a test by risk and repeatability',
+    checklist: ['Identify a frequently used workflow with a clear expected result.', 'Check whether the workflow is stable enough to automate and maintain.', 'Track useful failures and time spent maintaining the test, not only test count.'],
+    faqs: [
+      ['Which software checks should a team automate first?', 'Consider stable, repeated workflows where a failure matters and expected results can be checked reliably. Start with a small set the team can maintain.'],
+      ['Does test automation replace manual testing?', 'No. Automated checks cover the cases written into them; exploratory, usability and accessibility testing still require human judgement.'],
+      ['How should a team choose a testing tool?', 'Choose against the product’s technology, team skills, CI environment, accessibility needs and maintenance capacity. Run a small proof of concept before standardizing.'],
+    ],
+    relatedSlugs: ['ai-automation-small-business', 'business-website-cost'],
+    references: [insightReferences.playwright, insightReferences.selenium, insightReferences.wcag],
     sections: [
       {
         heading: 'Repeat important checks consistently',
@@ -165,8 +261,17 @@ export const insightPosts = [
     category: 'Solar in Pune & PCMC',
     excerpt: 'Understand the site, usage and approval questions to discuss before exploring rooftop solar for a Pune home.',
     description: 'A Pune homeowner guide to rooftop solar: electricity use, roof conditions, site assessment and partner-confirmed requirements.',
-    ctaPath: '/energy',
+    ctaPath: '/energy#solar-enquiry',
     ctaLabel: 'Start a solar enquiry',
+    checklistTitle: 'Gather details for a Pune-area rooftop discussion',
+    checklist: ['Collect recent electricity bills and note major daytime loads.', 'Record roof access, visible shade and any housing-society coordination needs.', 'Ask the authorized installation partner to verify site conditions, utility steps and current scheme rules.'],
+    faqs: [
+      ['Is every Pune rooftop suitable for solar?', 'No. Shade, roof condition, usable area, access, electrical setup and property permissions can affect suitability. A site assessment is needed.'],
+      ['Can an online estimate confirm savings for my home?', 'No. Estimates depend on property-specific assumptions and current tariffs, equipment, usage and approvals. Ask the partner to explain each assumption in a written proposal.'],
+      ['Does AURZIVO install solar systems?', 'No. AURZIVO coordinates solar enquiries with an installation partner. The partner must confirm technical suitability and installation details.'],
+    ],
+    relatedSlugs: ['choose-solar-system-capacity', 'on-grid-vs-off-grid-solar'],
+    references: [insightReferences.solarPortal, insightReferences.msedcl],
     sections: [
       {
         heading: 'Begin with your home and electricity use',
@@ -197,8 +302,17 @@ export const insightPosts = [
     category: 'Solar Planning',
     excerpt: 'Use electricity bills, daytime usage, roof conditions and backup needs to guide a conversation about system size.',
     description: 'Learn which household and site details help an authorized installer assess a suitable solar system capacity.',
-    ctaPath: '/energy',
+    ctaPath: '/energy#solar-enquiry',
     ctaLabel: 'Start a solar enquiry',
+    checklistTitle: 'Make a capacity discussion specific to the site',
+    checklist: ['Bring bills that show usage across different periods and note expected changes.', 'Describe daytime loads and whether backup during outages is important.', 'Ask the partner to document roof, connection, equipment and generation assumptions.'],
+    faqs: [
+      ['Can monthly electricity units alone determine system capacity?', 'No. Usage timing, roof conditions, connection limits, system configuration and applicable utility requirements also matter.'],
+      ['Does a larger system always provide better value?', 'Not necessarily. A suitable design depends on the property, consumption, export arrangements, costs and the owner’s priorities.'],
+      ['Should I request a battery with rooftop solar?', 'That depends on backup needs and system design. Ask how the proposed configuration operates during a grid outage and what storage adds to cost and maintenance.'],
+    ],
+    relatedSlugs: ['3kw-vs-5kw-solar-system', 'rooftop-solar-benefits-pune'],
+    references: [insightReferences.solarPortal, insightReferences.doeSolar],
     sections: [
       {
         heading: 'Review bills and usage patterns',
@@ -229,8 +343,17 @@ export const insightPosts = [
     category: 'Solar Planning',
     excerpt: 'Compare usage, available roof area, connection limits and costs instead of choosing a capacity by a rule of thumb.',
     description: 'Compare 3kW and 5kW solar options by household usage, roof space, electrical limits and a site-specific proposal.',
-    ctaPath: '/energy',
+    ctaPath: '/energy#solar-enquiry',
     ctaLabel: 'Start a solar enquiry',
+    checklistTitle: 'Compare 3 kW and 5 kW proposals on equal terms',
+    checklist: ['Compare quoted equipment, usable roof area and connection requirements.', 'Ask for the same assumptions behind generation, export and bill estimates.', 'Review total costs, warranties, approvals and maintenance—not capacity alone.'],
+    faqs: [
+      ['Is a 5 kW system always better than a 3 kW system?', 'No. The better fit depends on actual loads, roof and connection constraints, system type and the proposal’s assumptions.'],
+      ['Does a kW rating tell me the monthly electricity output?', 'No. Capacity is not a guaranteed monthly output. Production varies with design, sunlight, shade, equipment, weather and operation.'],
+      ['Can I choose system size before a site assessment?', 'You can discuss a range, but the authorized partner should confirm the final design after reviewing the property and applicable requirements.'],
+    ],
+    relatedSlugs: ['choose-solar-system-capacity', 'solar-subsidy-eligibility-guide'],
+    references: [insightReferences.solarPortal, insightReferences.doeSolar],
     sections: [
       {
         heading: 'Capacity is only one part of the decision',
@@ -261,8 +384,17 @@ export const insightPosts = [
     category: 'Solar Planning',
     excerpt: 'Understand how grid connection and batteries affect system operation, then confirm the right configuration for your site.',
     description: 'A plain-language comparison of on-grid, off-grid and hybrid solar systems, including grid outages and battery requirements.',
-    ctaPath: '/energy',
+    ctaPath: '/energy#solar-enquiry',
     ctaLabel: 'Start a solar enquiry',
+    checklistTitle: 'Clarify the operating mode you need',
+    checklist: ['Ask whether the design is grid-connected, off-grid or hybrid.', 'If backup matters, identify which loads need power and for how long.', 'Confirm inverter, storage, safety and utility requirements with the authorized installer.'],
+    faqs: [
+      ['Does an ordinary on-grid solar system work during a grid outage?', 'A standard grid-tied inverter generally shuts down during an outage for safety. Confirm the exact approved design and backup capability with the installer.'],
+      ['Do off-grid systems need batteries?', 'Off-grid designs generally need storage or another way to balance supply and demand. The required setup depends on loads, autonomy and system design.'],
+      ['Is a hybrid system automatically suitable for every property?', 'No. Equipment compatibility, backup needs, costs, site conditions and local approvals all need to be assessed.'],
+    ],
+    relatedSlugs: ['choose-solar-system-capacity', 'solar-installation-process-maharashtra'],
+    references: [insightReferences.doeSolar, insightReferences.msedcl],
     sections: [
       {
         heading: 'On-grid systems work with the utility connection',
@@ -293,8 +425,17 @@ export const insightPosts = [
     category: 'Solar in Pune & PCMC',
     excerpt: 'A typical enquiry moves through site review, proposal and approvals, with the exact steps confirmed by the authorized installer.',
     description: 'Understand common stages in a Maharashtra rooftop solar enquiry, from site assessment and proposal to approvals and handover.',
-    ctaPath: '/energy',
+    ctaPath: '/energy#solar-enquiry',
     ctaLabel: 'Start a solar enquiry',
+    checklistTitle: 'Ask who owns each project step',
+    checklist: ['Confirm what information is needed for an initial enquiry and site visit.', 'Get written responsibility for design, permissions, utility coordination and commissioning.', 'Keep the approved scope, warranties, handover documents and support contacts together.'],
+    faqs: [
+      ['What should I prepare before a solar site assessment?', 'Recent bills, property type, access details and the main goal help start the discussion. The installer will confirm any additional site-specific information.'],
+      ['Who confirms utility and approval steps in Maharashtra?', 'The authorized installer should explain the current process for the property and relevant distribution utility. Check official sources when rules or scheme conditions are involved.'],
+      ['How long does rooftop solar installation take?', 'There is no reliable universal timeline. Site conditions, approvals, equipment and partner availability affect the schedule; request a written, project-specific timeline.'],
+    ],
+    relatedSlugs: ['rooftop-solar-benefits-pune', 'solar-subsidy-eligibility-guide'],
+    references: [insightReferences.solarPortal, insightReferences.msedcl, insightReferences.mnreSolar],
     sections: [
       {
         heading: 'Prepare details for an initial enquiry',
@@ -325,8 +466,17 @@ export const insightPosts = [
     category: 'Solar Guidance',
     excerpt: 'Scheme rules can change. Confirm current eligibility, approved vendors and documentation through official sources before making a decision.',
     description: 'A cautious guide to checking current rooftop solar subsidy eligibility, official scheme rules, approved vendors and documentation.',
-    ctaPath: '/energy',
+    ctaPath: '/energy#solar-enquiry',
     ctaLabel: 'Ask about solar coordination',
+    checklistTitle: 'Verify scheme details before relying on an estimate',
+    checklist: ['Start from the current official national or state scheme source.', 'Check the applicant, property, equipment, vendor and application conditions that apply now.', 'Ask the authorized installer to separate quoted project cost from any conditional subsidy.'],
+    faqs: [
+      ['Does every rooftop solar customer qualify for a subsidy?', 'No. Eligibility depends on the current programme and its requirements. Check the official portal and get confirmation for the specific applicant and system.'],
+      ['Can a subsidy amount or payment date be guaranteed?', 'Do not assume so. Scheme rules, approvals and processing are controlled by the relevant authorities; confirm current conditions and avoid relying on an informal estimate.'],
+      ['Who can confirm which vendor or system is eligible?', 'Check the official scheme portal and ask the authorized installer to identify current approved-vendor and equipment requirements for the specific application.'],
+    ],
+    relatedSlugs: ['solar-installation-process-maharashtra', 'choose-solar-system-capacity'],
+    references: [insightReferences.solarPortal, insightReferences.mnreSolar, insightReferences.msedcl],
     sections: [
       {
         heading: 'Eligibility depends on the current scheme',

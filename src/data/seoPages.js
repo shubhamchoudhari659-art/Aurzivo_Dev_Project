@@ -8,40 +8,40 @@ export const COMING_SOON_PAGE = {
 
 export const SEO_PAGES = {
   home: {
-    title: 'Websites, Apps & Solar Solutions',
-    description: 'AURZIVO builds websites, e-commerce stores and applications for real estate, gyms, grocery, retail and businesses across industries, and coordinates solar enquiries in Pune and PCMC.',
+    title: 'Web Design, E-commerce & Solar Enquiries',
+    description: 'AURZIVO builds websites, e-commerce stores and custom apps for businesses across India, and coordinates residential and commercial solar enquiries in Pune and PCMC.',
     path: '/',
   },
   digital: {
-    title: 'Websites, E-commerce & App Development',
-    description: 'Explore websites and applications for real estate and businesses across industries, e-commerce stores, mobile apps, software development, AI automation, marketing, creative media and software testing.',
+    title: 'Digital Services for India & Global Clients',
+    description: 'Explore web and app development, e-commerce, automation, creative media, marketing and software testing for projects across India and internationally.',
     path: '/digital',
     schemaType: 'digital',
   },
   energy: {
     title: 'Solar Consultation in Pune & PCMC',
-    description: 'Explore residential and commercial solar enquiries in Pune and Pimpri-Chinchwad (PCMC). AURZIVO coordinates with an installation partner; site assessment confirms options and eligibility.',
+    description: 'Explore residential and commercial solar options in Pune and PCMC. AURZIVO coordinates enquiries with an installation partner; site assessment confirms suitability and next steps.',
     path: '/energy',
     schemaType: 'energy',
   },
   about: {
-    title: 'About AURZIVO',
-    description: 'Learn about AURZIVO’s digital, creative and energy divisions, our approach to projects and our partner-coordinated solar enquiry support.',
+    title: 'About AURZIVO: Digital & Creative Solutions',
+    description: 'Learn about AURZIVO’s digital and creative services, our approach to projects, and how we coordinate solar enquiries with an installation partner.',
     path: '/about',
   },
   work: {
-    title: 'AURZIVO Work & Concepts',
-    description: 'Browse clearly labelled AURZIVO demo concepts for websites, photography, video, social campaigns and solar. These are illustrative samples, not client projects.',
+    title: 'AURZIVO Portfolio: Sample Projects & Concepts',
+    description: 'Browse illustrative website, photography, video, social and solar concepts. These are sample works, not completed or commissioned client projects.',
     path: '/work',
   },
   contact: {
-    title: 'Contact AURZIVO',
-    description: 'Contact AURZIVO about remote digital and creative services across India and internationally, or partner-coordinated solar enquiries in Pune and PCMC.',
+    title: 'Contact AURZIVO | Project Enquiries',
+    description: 'Contact AURZIVO about digital or creative projects across India and internationally, or residential and commercial solar enquiries in Pune and PCMC.',
     path: '/contact',
   },
   insights: {
-    title: 'Practical Guides for Digital Projects and Solar',
-    description: 'Read practical AURZIVO guides on websites, AI automation, marketing, software testing and solar planning for Pune and PCMC.',
+    title: 'Digital & Solar Guides for Businesses',
+    description: 'Read practical AURZIVO articles on websites, automation, marketing, software testing and solar planning. Solar guidance is general; verify current rules.',
     path: '/insights',
     schemaType: 'collection',
   },

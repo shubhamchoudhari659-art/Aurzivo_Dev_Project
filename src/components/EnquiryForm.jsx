@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {ArrowUpRight} from 'lucide-react';
+import {trackAnalyticsEvent} from '../data/analytics.js';
 import {digitalServiceOptions, energyServiceOptions} from '../data/services.js';
 
 function initialForm(variant) {
@@ -52,6 +53,11 @@ export default function EnquiryForm({variant = 'general', title, eyebrow = 'STAR
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'We could not send your enquiry.');
+      trackAnalyticsEvent('generate_lead', {
+        form_name: variant,
+        division: form.division,
+        service: form.service,
+      });
       setForm(initialForm(variant));
       setStatus({
         type: result.confirmationSent === false && form.email ? 'warning' : 'success',

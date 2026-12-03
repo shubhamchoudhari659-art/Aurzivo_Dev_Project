@@ -105,7 +105,7 @@ export default function Home() {
             <div className="hero-actions">
               <Link className="button button-green" to="/digital">Explore Digital Services <ArrowRight size={17} /></Link>
               <Link className="button button-blue" to="/energy">Explore Solar Solutions <ArrowRight size={17} /></Link>
-              <Link className="button button-outline" to="/contact">Get a Free Consultation</Link>
+              <Link className="button button-outline" data-analytics-event="quote_click" to="/contact">Get a Free Consultation</Link>
             </div>
             <div className="hero-points">
               <span><AppWindow size={17} /> Websites &amp; e-commerce</span>
@@ -242,7 +242,7 @@ export default function Home() {
           <h2>Let&apos;s Build Something <span>Better Together.</span></h2>
           <p>Have a digital project or solar requirement? Let&apos;s discuss how AURZIVO can help.</p>
           <div className="home-cta-actions">
-            <Link className="button button-green" to="/contact">Start Your Project <ArrowRight size={17} /></Link>
+            <Link className="button button-green" data-analytics-event="quote_click" to="/contact">Start Your Project <ArrowRight size={17} /></Link>
             <Link className="button button-outline" to="/digital">Explore Our Services</Link>
           </div>
         </div>

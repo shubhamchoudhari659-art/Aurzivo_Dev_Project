@@ -63,7 +63,7 @@ export default function Header() {
             )}
           </div>
           {navigation.slice(1).map(({label, to}) => <NavLink key={to} to={to}>{label}</NavLink>)}
-          <Link className="nav-cta" to="/contact">Get a Quote <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <Link className="nav-cta" data-analytics-event="quote_click" to="/contact">Get a Quote <ArrowUpRight size={15} aria-hidden="true" /></Link>
           <a className="nav-whatsapp" href={createWhatsAppUrl()} target="_blank" rel="noreferrer"><WhatsAppIcon size={16} /> WhatsApp <ArrowUpRight size={14} aria-hidden="true" /></a>
         </nav>
       </div>

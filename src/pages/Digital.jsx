@@ -1,4 +1,4 @@
-import {ArrowRight, Code2} from 'lucide-react';
+import {ArrowRight, ChevronDown, Code2} from 'lucide-react';
 import {motion} from 'framer-motion';
 import {Link} from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
@@ -7,6 +7,12 @@ import ServiceCard from '../components/ServiceCard.jsx';
 import {digitalCategories, digitalServiceIcons} from '../data/services.js';
 import {SEO_PAGES} from '../data/seoPages.js';
 import {scrollRevealProps} from '../data/scrollReveal.js';
+
+const digitalFaqs = [
+  ['What digital services can I enquire about?', <>AURZIVO discusses websites, e-commerce, applications, automation, creative media, marketing and software testing. <Link to="#digital-1">Browse the service categories</Link>.</>],
+  ['Can I enquire from outside India?', 'Yes. Digital project enquiries are welcome from across India and international markets; scope and delivery are discussed for each project.'],
+  ['How do I get a project estimate?', <>Share your goals, requirements and preferred timeline through the <Link to="/contact">project enquiry form</Link>. An estimate depends on the agreed scope.</>],
+];
 
 export default function Digital() {
   return (
@@ -19,7 +25,7 @@ export default function Digital() {
         description="From websites and AI automation to creative media, marketing and IT solutions — we welcome remote project enquiries from businesses across India and internationally."
         image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=2000&q=85"
       >
-        <div className="page-hero-actions"><Link className="button button-green" to="/contact">Discuss a project <ArrowRight size={16} /></Link><span><Code2 size={17} /> Remote projects across India &amp; internationally</span></div>
+        <div className="page-hero-actions"><Link className="button button-green" data-analytics-event="quote_click" to="/contact">Discuss a project <ArrowRight size={16} /></Link><span><Code2 size={17} /> Remote projects across India &amp; internationally</span></div>
       </PageHero>
       <main className="catalog-page">
         <div className="container catalog-intro"><p className="eyebrow eyebrow-dark"><span /> Digital services</p><h2>Choose what you need.<br /><span>We’ll help with the next step.</span></h2><p>Browse our service areas and send an enquiry directly on WhatsApp. Remote project enquiries are welcome from across India and international markets; each project is scoped around its requirements.</p></div>
@@ -39,7 +45,13 @@ export default function Digital() {
           );
         })}
       </main>
-      <section className="page-bottom-cta"><div className="container"><h2>Have a digital project in mind?</h2><p>Tell us about your goals and we’ll discuss a practical way forward.</p><Link className="button button-green" to="/contact">Get a project quote <ArrowRight size={16} /></Link></div></section>
+      <section className="section-wrap faq-section">
+        <div className="container faq-layout">
+          <div><p className="eyebrow"><span /> DIGITAL FAQs</p><h2>Planning your <span>next project?</span></h2><p>Find a starting point for service scope, remote projects and enquiries.</p></div>
+          <div className="faq-list">{digitalFaqs.map(([question, answer]) => <details key={question}><summary>{question}<ChevronDown size={17} aria-hidden="true" /></summary><p>{answer}</p></details>)}</div>
+        </div>
+      </section>
+      <section className="page-bottom-cta"><div className="container"><h2>Have a digital project in mind?</h2><p>Tell us about your goals and we’ll discuss a practical way forward.</p><Link className="button button-green" data-analytics-event="quote_click" to="/contact">Get a project quote <ArrowRight size={16} /></Link></div></section>
     </>
   );
 }

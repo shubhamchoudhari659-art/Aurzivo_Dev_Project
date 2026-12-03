@@ -4,6 +4,9 @@
   "main": "./worker.js",
   "compatibility_date": "2026-12-02",
   "keep_vars": true,
+  "vars": {
+    "CONTACT_TO_EMAIL": "info.aurzivo@gmail.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

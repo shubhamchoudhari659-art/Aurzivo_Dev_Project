@@ -1,10 +1,11 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {loadEnv} from 'vite';
+import {createServer, loadEnv} from 'vite';
 import {isComingSoonEnabled} from '../src/data/comingSoon.js';
 import {insightPosts} from '../src/data/insights.js';
 import {COMING_SOON_PAGE, getDocumentTitle, SEO_PAGES, SOCIAL_IMAGE} from '../src/data/seoPages.js';
 import {SITE_URL} from '../src/data/site.js';
+import {buildStructuredData} from '../src/data/structuredData.js';
 
 const root = process.cwd();
 const outputDirectory = resolve(root, 'dist');
@@ -40,13 +41,26 @@ function setCanonical(html, url) {
     : html.replace('</head>', `    ${tag}\n  </head>`);
 }
 
+function setStructuredData(html, metadata) {
+  const pattern = /<script\b(?=[^>]*\bid=["']aurzivo-structured-data["'])[^>]*>[\s\S]*?<\/script>/i;
+  const structuredData = buildStructuredData(metadata);
+  if (!structuredData) return html.replace(pattern, '');
+
+  const json = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+  const tag = `<script id="aurzivo-structured-data" type="application/ld+json">${json}</script>`;
+  return pattern.test(html) ? html.replace(pattern, tag) : html.replace('</head>', `    ${tag}\n  </head>`);
+}
+
 function renderPage(metadata) {
   const {title, description, path, type = 'website', noindex = false} = metadata;
   const pageTitle = getDocumentTitle(title);
   const canonicalPath = path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}`;
   const pageUrl = `${SITE_URL}${canonicalPath}`;
+  const pageContent = renderedPages.get(canonicalPath);
+  if (pageContent === undefined) throw new Error(`Missing prerendered content for ${canonicalPath}.`);
   let html = template.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
 
+  html = html.replace(/<div id="root">\s*<\/div>/i, `<div id="root">${pageContent}</div>`);
   html = setMeta(html, 'name', 'description', description);
   html = setMeta(html, 'name', 'robots', noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large');
   html = setMeta(html, 'property', 'og:site_name', 'AURZIVO');
@@ -62,6 +76,7 @@ function renderPage(metadata) {
   html = setMeta(html, 'name', 'twitter:description', description);
   html = setMeta(html, 'name', 'twitter:image', SOCIAL_IMAGE);
   html = setMeta(html, 'name', 'google-site-verification', buildEnv.VITE_GOOGLE_SITE_VERIFICATION?.trim());
+  html = setStructuredData(html, metadata);
   if (noindex) {
     html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/i, '');
   } else {
@@ -78,10 +93,29 @@ const pages = [
     description: post.description,
     path: `/insights/${post.slug}`,
     type: 'article',
+    schemaType: 'article',
+    articleSection: post.category,
   })),
 ];
 
 const homePage = pages.find(({path}) => path === '/');
+const prerenderPages = [...pages, SEO_PAGES.notFound];
+const viteServer = await createServer({
+  mode: 'production',
+  ssr: {resolve: {externalConditions: ['node', 'module-sync']}},
+  server: {middlewareMode: true},
+  appType: 'custom',
+});
+const renderedPages = new Map();
+try {
+  const {render} = await viteServer.ssrLoadModule('/src/entry-server.jsx');
+  for (const page of prerenderPages) {
+    renderedPages.set(page.path, render(page.path));
+  }
+} finally {
+  await viteServer.close();
+}
+
 await writeFile(resolve(outputDirectory, 'index.html'), renderPage(homePage), 'utf8');
 
 for (const page of pages.filter(({path}) => path !== '/')) {

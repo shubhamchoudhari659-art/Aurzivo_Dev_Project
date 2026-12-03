@@ -10,7 +10,7 @@ export default function Footer() {
           <p>YOUR VISION. OUR SOLUTIONS.</p>
           <h2>Let’s build something great together.</h2>
         </div>
-        <Link className="button button-green" to="/contact">Start a conversation <ArrowUpRight size={17} aria-hidden="true" /></Link>
+        <Link className="button button-green" data-analytics-event="quote_click" to="/contact">Start a conversation <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </div>
       <div className="container footer-grid">
         <div className="footer-brand-block">

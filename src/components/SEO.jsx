@@ -1,16 +1,7 @@
 import {useEffect} from 'react';
-import {CONTACT_EMAIL, SITE_URL, WHATSAPP_NUMBER} from '../data/site.js';
+import {SITE_URL} from '../data/site.js';
 import {getDocumentTitle, SOCIAL_IMAGE} from '../data/seoPages.js';
-const organizationId = `${SITE_URL}/#organization`;
-const websiteId = `${SITE_URL}/#website`;
-const routeLabels = {
-  '/about': 'About Us',
-  '/contact': 'Contact',
-  '/digital': 'AURZIVO DIGITAL',
-  '/energy': 'AURZIVO ENERGY',
-  '/insights': 'Insights',
-  '/work': 'Our Work',
-};
+import {buildStructuredData} from '../data/structuredData.js';
 
 function setMeta(attribute, key, content) {
   let meta = document.head.querySelector(`meta[${attribute}="${key}"]`);
@@ -26,29 +17,7 @@ function setMeta(attribute, key, content) {
   meta.content = content;
 }
 
-function getBreadcrumbSchema(path, title) {
-  if (!path || path === '/') return null;
-
-  const items = [{name: 'Home', url: `${SITE_URL}/`}];
-  if (path.startsWith('/insights/')) {
-    items.push({name: 'Insights', url: `${SITE_URL}/insights`});
-    items.push({name: title, url: `${SITE_URL}${path}`});
-  } else {
-    items.push({name: routeLabels[path] || title, url: `${SITE_URL}${path}`});
-  }
-
-  return {
-    '@type': 'BreadcrumbList',
-    itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: item.name,
-      item: item.url,
-    })),
-  };
-}
-
-export default function SEO({title, description, path = '', type = 'website', schemaType, noindex = false}) {
+export default function SEO({title, description, path = '', type = 'website', schemaType, articleSection, noindex = false}) {
   useEffect(() => {
     const pageTitle = getDocumentTitle(title);
     const normalizedPath = path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}`;
@@ -88,75 +57,17 @@ export default function SEO({title, description, path = '', type = 'website', sc
       return;
     }
 
-    const organization = {
-      '@type': 'Organization',
-      '@id': organizationId,
-      name: 'AURZIVO',
-      url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/aurzivo-mark.svg`,
-      email: CONTACT_EMAIL,
-      telephone: `+${WHATSAPP_NUMBER}`,
-      description: 'Digital solutions, creative services and partner-coordinated solar enquiry support.',
-    };
-    const graph = [
-      organization,
-      {
-        '@type': 'WebSite',
-        '@id': websiteId,
-        name: 'AURZIVO',
-        url: `${SITE_URL}/`,
-        inLanguage: 'en',
-        publisher: {'@id': organizationId},
-      },
-      {
-        '@type': 'WebPage',
-        '@id': `${pageUrl}#webpage`,
-        name: pageTitle,
-        description,
-        url: pageUrl,
-        isPartOf: {'@id': websiteId},
-        about: {'@id': organizationId},
-        inLanguage: 'en',
-      },
-    ];
-    const breadcrumbs = getBreadcrumbSchema(normalizedPath, title);
-    if (breadcrumbs) graph.push(breadcrumbs);
-
-    if (schemaType === 'digital') {
-      graph.push({
-        '@type': 'Service',
-        name: 'AURZIVO DIGITAL',
-        serviceType: ['Website and software development', 'AI automation', 'Creative media', 'Digital marketing', 'Software testing'],
-        description: 'Remote digital service enquiries from across India and international markets.',
-        provider: {'@id': organizationId},
-        areaServed: ['India', 'International remote clients'],
-      });
-    } else if (schemaType === 'energy') {
-      graph.push({
-        '@type': 'Service',
-        name: 'Solar consultation and enquiry coordination',
-        serviceType: 'Partner-coordinated solar enquiries',
-        description: 'AURZIVO coordinates solar enquiries with an installation partner; assessment and availability depend on partner confirmation.',
-        provider: {'@id': organizationId},
-        areaServed: ['Pune, Maharashtra, India', 'Pimpri-Chinchwad, Maharashtra, India'],
-      });
-    } else if (schemaType === 'article') {
-      graph.push({
-        '@type': 'BlogPosting',
-        headline: title,
-        description,
-        image: SOCIAL_IMAGE,
-        author: {'@id': organizationId},
-        publisher: {'@id': organizationId},
-        mainEntityOfPage: {'@type': 'WebPage', '@id': `${pageUrl}#webpage`},
-        inLanguage: 'en',
-      });
-    }
-
     const script = structuredData || document.createElement('script');
     script.id = 'aurzivo-structured-data';
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify({'@context': 'https://schema.org', '@graph': graph}).replace(/</g, '\\u003c');
+    script.textContent = JSON.stringify(buildStructuredData({
+      title,
+      description,
+      path: normalizedPath,
+      type,
+      schemaType,
+      articleSection,
+    })).replace(/</g, '\\u003c');
     if (!structuredData) document.head.append(script);
   }, [description, noindex, path, schemaType, title, type]);
 
