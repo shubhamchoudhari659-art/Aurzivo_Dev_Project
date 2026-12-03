@@ -79,14 +79,14 @@ test('contact endpoint sends a complete enquiry to the configured mailbox', asyn
       assert.equal(email.reply_to, 'customer@example.com');
       assert.match(email.text, /Phone \/ WhatsApp: \+919876543210/);
       assert.match(email.html, /New customer enquiry/);
-      assert.match(email.html, /<img src="https:\/\/aurzivo\.com\/aurzivo-mark\.svg"/);
+      assert.match(email.html, /<img src="https:\/\/aurzivo\.com\/aurzivo-mark\.png"/);
       assert.match(email.html, /mailto:customer@example\.com/);
     } else {
       assert.deepEqual(email.to, ['customer@example.com']);
       assert.equal(email.reply_to, 'info@aurzivo.com');
       assert.match(email.text, /our team will contact you soon/i);
       assert.match(email.html, /Thanks for reaching out, Customer!/);
-      assert.match(email.html, /<img src="https:\/\/aurzivo\.com\/aurzivo-mark\.svg"/);
+      assert.match(email.html, /<img src="https:\/\/aurzivo\.com\/aurzivo-mark\.png"/);
     }
     sendCount += 1;
     return {ok: true};

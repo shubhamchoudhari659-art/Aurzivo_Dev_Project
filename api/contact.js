@@ -16,7 +16,7 @@ const emailBrandHeader = `
     <table role="presentation" cellspacing="0" cellpadding="0">
       <tr>
         <td style="padding-right:14px;vertical-align:middle;">
-          <img src="https://aurzivo.com/aurzivo-mark.svg" alt="AURZIVO logo" width="44" height="44" style="display:block;width:44px;height:44px;border:0;border-radius:10px;" />
+          <img src="https://aurzivo.com/aurzivo-mark.png" alt="AURZIVO logo" width="44" height="44" style="display:block;width:44px;height:44px;border:0;border-radius:10px;" />
         </td>
         <td style="vertical-align:middle;">
           <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:2px;">AURZIVO</div>
