@@ -4,7 +4,7 @@ import {Link} from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import SEO from '../components/SEO.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
-import {digitalCategories} from '../data/services.js';
+import {digitalCategories, digitalServiceIcons} from '../data/services.js';
 import {SEO_PAGES} from '../data/seoPages.js';
 import {scrollRevealProps} from '../data/scrollReveal.js';
 
@@ -33,7 +33,7 @@ export default function Digital() {
                   <div className="category-banner-shade" />
                   <div className="category-heading"><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><div><p>0{index + 1} / DIGITAL</p><h2>{category.title}</h2><span>{category.description}</span></div></div>
                 </motion.div>
-                <motion.div className="service-grid" {...scrollRevealProps}>{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, category.icon]} category={category.title} division="DIGITAL" />)}</motion.div>
+                <motion.div className="service-grid" {...scrollRevealProps}>{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, digitalServiceIcons[service[0]]]} category={category.title} division="DIGITAL" />)}</motion.div>
               </div>
             </section>
           );
