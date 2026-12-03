@@ -5,6 +5,8 @@ import PageHero from '../components/PageHero.jsx';
 import SEO from '../components/SEO.jsx';
 import {portfolioCategories, portfolioSamples} from '../data/portfolio.js';
 import {SEO_PAGES} from '../data/seoPages.js';
+import {motion} from 'framer-motion';
+import {scrollRevealProps} from '../data/scrollReveal.js';
 
 export default function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -23,12 +25,12 @@ export default function Portfolio() {
           <div className="portfolio-filters" role="group" aria-label="Filter portfolio samples">
             {filters.map((filter) => <button key={filter} type="button" className={activeCategory === filter ? 'is-active' : ''} aria-pressed={activeCategory === filter} onClick={() => setActiveCategory(filter)}>{filter}</button>)}
           </div>
-          <div className="portfolio-grid">
+          <motion.div className="portfolio-grid" {...scrollRevealProps}>
             {visibleSamples.map((sample) => <article className="portfolio-card" key={sample.title}>
               <div className="portfolio-image"><img src={sample.image} alt={sample.imageAlt} loading="lazy" /><span>DEMO CONCEPT</span></div>
               <div className="portfolio-card-copy"><small>{sample.category}</small><h3>{sample.title}</h3><p>Illustrative sample — not a client project.</p><Link to="/contact" aria-label={`Enquire about ${sample.category}`}><ArrowUpRight size={17} /></Link></div>
             </article>)}
-          </div>
+          </motion.div>
           <p className="demo-disclaimer">We’ll add actual customer work here only when it is available and approved for publication.</p>
         </div>
       </main>

@@ -1,9 +1,11 @@
 import {ArrowRight} from 'lucide-react';
+import {motion} from 'framer-motion';
 import {Link} from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import SEO from '../components/SEO.jsx';
 import {insightPosts} from '../data/insights.js';
 import {SEO_PAGES} from '../data/seoPages.js';
+import {scrollRevealProps} from '../data/scrollReveal.js';
 
 export default function Insights() {
   return (
@@ -22,7 +24,7 @@ export default function Insights() {
             <h2>Explore by <span>topic.</span></h2>
             <p>These guides are general information, not a substitute for a project assessment, professional advice or current official scheme rules.</p>
           </div>
-          <div className="insights-grid">
+          <motion.div className="insights-grid" {...scrollRevealProps}>
             {insightPosts.map((post) => (
               <article className="insight-card" key={post.slug}>
                 <p className="insight-category">{post.category}</p>
@@ -33,7 +35,7 @@ export default function Insights() {
                 </Link>
               </article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </main>
     </>

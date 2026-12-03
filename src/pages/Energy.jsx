@@ -1,4 +1,5 @@
 import {ArrowRight, Check, Sun} from 'lucide-react';
+import {motion} from 'framer-motion';
 import {Link} from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import SEO from '../components/SEO.jsx';
@@ -6,6 +7,7 @@ import ServiceCard from '../components/ServiceCard.jsx';
 import EnquiryForm from '../components/EnquiryForm.jsx';
 import {energyCategories} from '../data/services.js';
 import {SEO_PAGES} from '../data/seoPages.js';
+import {scrollRevealProps} from '../data/scrollReveal.js';
 
 export default function Energy() {
   return (
@@ -27,12 +29,12 @@ export default function Energy() {
           return (
             <section className={`service-category${index % 2 ? ' category-muted' : ''}`} key={category.title}>
               <div className="container">
-                <div className="category-banner">
+                <motion.div className="category-banner" {...scrollRevealProps}>
                   <img className="category-banner-image" src={category.image} alt="" loading="lazy" />
                   <div className="category-banner-shade" />
                   <div className="category-heading"><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><div><p>0{index + 1} / ENERGY</p><h2>{category.title}</h2><span>{category.description}</span></div></div>
-                </div>
-                <div className="service-grid">{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, category.icon]} category={category.title} division="ENERGY" />)}</div>
+                </motion.div>
+                <motion.div className="service-grid" {...scrollRevealProps}>{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, category.icon]} category={category.title} division="ENERGY" />)}</motion.div>
               </div>
             </section>
           );

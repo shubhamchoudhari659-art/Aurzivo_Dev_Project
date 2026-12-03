@@ -10,18 +10,20 @@ import {
 export const digitalCategories = [
   {
     title: 'Website & Software Development',
-    description: 'Practical digital products designed around your business needs.',
+    description: 'Websites, e-commerce and applications for businesses across every industry.',
     image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80',
     icon: AppWindow,
     services: [
-      ['Business Website Development', 'Professional websites for businesses, startups and brands.'],
-      ['E-commerce Website Development', 'Online stores with product catalogues and shopping functionality.'],
+      ['Business Website Development', 'Professional websites for businesses, startups, real estate and more.'],
+      ['Real Estate Website Development', 'Property listings, project showcases and enquiry-focused websites for real estate businesses.'],
+      ['E-commerce Website Development', 'Online stores for retail, grocery and other businesses, with product catalogues and shopping functionality.'],
       ['Landing Page Development', 'Focused landing pages for products and campaigns.'],
       ['Portfolio Website', 'Professional personal and business portfolios.'],
       ['Custom Software Development', 'Software solutions shaped around business requirements.'],
       ['CRM Development', 'Customer relationship and enquiry management systems.'],
       ['Billing & Inventory Systems', 'Digital billing and inventory management solutions.'],
-      ['Web Application Development', 'Custom web applications for business workflows.'],
+      ['Web Application Development', 'Custom web applications for business workflows, including real estate and retail.'],
+      ['Mobile App Development', 'Mobile apps designed around your business and customer workflows.'],
     ],
   },
   {

@@ -1,4 +1,4 @@
-import {AnimatePresence, motion} from 'framer-motion';
+import {AnimatePresence, MotionConfig, motion} from 'framer-motion';
 import {Route, Routes, useLocation} from 'react-router-dom';
 import ChatWidget from './components/ChatWidget.jsx';
 import Footer from './components/Footer.jsx';
@@ -22,39 +22,41 @@ export default function App() {
   const isComingSoonHome = isComingSoonEnabled(import.meta.env.VITE_COMING_SOON) && location.pathname === '/';
 
   return (
-    <>
-      <GoogleAnalytics />
-      {isComingSoonHome ? (
-        <ComingSoon />
-      ) : (
-        <>
-          <Header />
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={location.pathname}
-              initial={{opacity: 0, y: 8}}
-              animate={{opacity: 1, y: 0}}
-              exit={{opacity: 0, y: -6}}
-              transition={{duration: 0.18}}
-            >
-              <Routes location={location}>
-                <Route path="/" element={<Home />} />
-                <Route path="/digital" element={<Digital />} />
-                <Route path="/energy" element={<Energy />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/work" element={<Portfolio />} />
-                <Route path="/insights" element={<Insights />} />
-                <Route path="/insights/:slug" element={<InsightArticle />} />
-                <Route path="/contact" element={<Contact />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </motion.div>
-          </AnimatePresence>
-          <Footer />
-          <WhatsAppButton />
-          <ChatWidget />
-        </>
-      )}
-    </>
+    <MotionConfig reducedMotion="user">
+      <>
+        <GoogleAnalytics />
+        {isComingSoonHome ? (
+          <ComingSoon />
+        ) : (
+          <>
+            <Header />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={location.pathname}
+                initial={{opacity: 0, y: 8}}
+                animate={{opacity: 1, y: 0}}
+                exit={{opacity: 0, y: -6}}
+                transition={{duration: 0.18}}
+              >
+                <Routes location={location}>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/digital" element={<Digital />} />
+                  <Route path="/energy" element={<Energy />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/work" element={<Portfolio />} />
+                  <Route path="/insights" element={<Insights />} />
+                  <Route path="/insights/:slug" element={<InsightArticle />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </motion.div>
+            </AnimatePresence>
+            <Footer />
+            <ChatWidget />
+          </>
+        )}
+        <WhatsAppButton />
+      </>
+    </MotionConfig>
   );
 }

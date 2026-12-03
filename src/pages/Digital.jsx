@@ -1,10 +1,12 @@
 import {ArrowRight, Code2} from 'lucide-react';
+import {motion} from 'framer-motion';
 import {Link} from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
 import SEO from '../components/SEO.jsx';
 import ServiceCard from '../components/ServiceCard.jsx';
 import {digitalCategories} from '../data/services.js';
 import {SEO_PAGES} from '../data/seoPages.js';
+import {scrollRevealProps} from '../data/scrollReveal.js';
 
 export default function Digital() {
   return (
@@ -26,12 +28,12 @@ export default function Digital() {
           return (
             <section className={`service-category${index % 2 ? ' category-muted' : ''}`} key={category.title} id={`digital-${index + 1}`}>
               <div className="container">
-                <div className="category-banner">
+                <motion.div className="category-banner" {...scrollRevealProps}>
                   <img className="category-banner-image" src={category.image} alt="" loading="lazy" />
                   <div className="category-banner-shade" />
                   <div className="category-heading"><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><div><p>0{index + 1} / DIGITAL</p><h2>{category.title}</h2><span>{category.description}</span></div></div>
-                </div>
-                <div className="service-grid">{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, category.icon]} category={category.title} division="DIGITAL" />)}</div>
+                </motion.div>
+                <motion.div className="service-grid" {...scrollRevealProps}>{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, category.icon]} category={category.title} division="DIGITAL" />)}</motion.div>
               </div>
             </section>
           );

@@ -8,13 +8,13 @@ export const COMING_SOON_PAGE = {
 
 export const SEO_PAGES = {
   home: {
-    title: 'Technology, Creativity & Energy',
-    description: 'AURZIVO offers digital, creative and marketing services remotely across India and internationally, plus partner-coordinated solar enquiries in Pune and PCMC.',
+    title: 'Websites, Apps & Solar Solutions',
+    description: 'AURZIVO builds websites, e-commerce stores and applications for real estate, gyms, grocery, retail and businesses across industries, and coordinates solar enquiries in Pune and PCMC.',
     path: '/',
   },
   digital: {
-    title: 'Website, Software & Digital Services',
-    description: 'Explore website and software development, AI automation, marketing, creative media and software testing. Remote enquiries welcome from across India and international markets.',
+    title: 'Websites, E-commerce & App Development',
+    description: 'Explore websites and applications for real estate and businesses across industries, e-commerce stores, mobile apps, software development, AI automation, marketing, creative media and software testing.',
     path: '/digital',
     schemaType: 'digital',
   },

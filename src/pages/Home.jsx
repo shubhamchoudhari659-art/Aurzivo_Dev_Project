@@ -1,4 +1,21 @@
-import {ArrowRight, Check, ChevronDown, Code2, Leaf, Sun, Workflow, Zap} from 'lucide-react';
+import {
+  AppWindow,
+  ArrowRight,
+  Briefcase,
+  Building2,
+  Check,
+  ChevronDown,
+  Code2,
+  Dumbbell,
+  GraduationCap,
+  HeartPulse,
+  Rocket,
+  ShoppingCart,
+  Sun,
+  Store,
+  Utensils,
+  Workflow,
+} from 'lucide-react';
 import {Link} from 'react-router-dom';
 import {motion} from 'framer-motion';
 import SEO from '../components/SEO.jsx';
@@ -6,33 +23,64 @@ import {digitalCategories, energyCategories} from '../data/services.js';
 import {portfolioSamples} from '../data/portfolio.js';
 import {createWhatsAppUrl} from '../data/site.js';
 import {SEO_PAGES} from '../data/seoPages.js';
+import {scrollRevealProps} from '../data/scrollReveal.js';
 
 const solutionCards = [
   {
     title: 'AURZIVO DIGITAL',
     tagline: 'Ideas into digital reality.',
-    description: 'Websites, software, AI automation, creative media, marketing and IT quality services.',
+    description: 'Digital products tailored to your goals, customers and day-to-day operations.',
     image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Modern workspace with a desktop computer for digital product development',
     icon: Code2,
     href: '/digital',
-    action: 'Explore Digital',
+    action: 'Explore Digital Services',
+    services: [
+      'Website Development',
+      'E-commerce Development',
+      'Custom Web Applications',
+      'UI/UX Design',
+      'Branding & Graphic Design',
+      'Digital Marketing',
+      'SEO Services',
+      'IT Solutions',
+    ],
   },
   {
     title: 'AURZIVO ENERGY',
     tagline: 'Powering a sustainable future.',
-    description: 'Solar consultation and enquiry coordination with an installation partner for homes and businesses.',
+    description: 'Solar enquiry and consultation coordination for homes and businesses. Suitability and installation details require a site assessment.',
     image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=85',
+    imageAlt: 'Solar panels installed across a rooftop',
     icon: Sun,
     href: '/energy',
-    action: 'Explore Energy',
+    action: 'Explore Solar Solutions',
+    services: [
+      'Residential Solar Solutions',
+      'Commercial Solar Solutions',
+      'Rooftop Solar Enquiries',
+      'Solar Consultation',
+      'Solar Installation Enquiry Coordination',
+    ],
   },
 ];
 
+const industries = [
+  {name: 'Real Estate', description: 'Property websites, listings and enquiry tools.', icon: Building2},
+  {name: 'Healthcare', description: 'Digital experiences for clinics and care providers.', icon: HeartPulse},
+  {name: 'Fitness & Gyms', description: 'Websites and apps for memberships and classes.', icon: Dumbbell},
+  {name: 'Grocery & Retail', description: 'Online catalogues, ordering and store tools.', icon: ShoppingCart},
+  {name: 'Restaurants', description: 'Menus, reservations and customer experiences.', icon: Utensils},
+  {name: 'Education', description: 'Websites, learning platforms and applications.', icon: GraduationCap},
+  {name: 'Startups', description: 'Launch-ready digital products for new ventures.', icon: Rocket},
+  {name: 'Small & Medium Businesses', description: 'Practical digital tools for growing teams.', icon: Briefcase},
+];
+
 const faqs = [
-  ['What does AURZIVO do?', 'AURZIVO brings together digital solutions, creative services and solar enquiry coordination for individuals, startups and businesses.'],
-  ['Does AURZIVO install solar systems?', 'AURZIVO does not install solar systems. Solar enquiries are coordinated with an installation partner; assessment, pricing, eligibility and timelines depend on partner confirmation.'],
+  ['What does AURZIVO do?', 'AURZIVO builds websites, e-commerce platforms and custom applications, and coordinates solar enquiries and consultations for homes and businesses.'],
+  ['Does AURZIVO install solar systems?', 'AURZIVO coordinates solar enquiries and consultations but does not perform installations. Suitability, pricing and installation details require a site assessment.'],
   ['How can I request a quote?', 'Use the enquiry form on the relevant service page or send us a WhatsApp message with a short description of what you need.'],
-  ['Do you work only in Pune?', 'Solar enquiries focus on Pune and PCMC and are coordinated with an installation partner. Digital service enquiries are welcome remotely from across India and international markets.'],
+  ['Do you work only in Pune?', 'Solar enquiries currently focus on Pune and PCMC. Digital service enquiries are welcome remotely from across India and international markets.'],
 ];
 
 export default function Home() {
@@ -42,22 +90,27 @@ export default function Home() {
     <>
       <SEO {...SEO_PAGES.home} />
       <section className="hero" id="home">
-        <img className="hero-image" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85" alt="" fetchPriority="high" />
+        <img className="hero-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=80" alt="" fetchPriority="high" />
+        <div className="hero-solar-visual" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=75" alt="" decoding="async" fetchPriority="low" />
+          <span><Sun size={14} /> Solar energy</span>
+        </div>
         <div className="hero-overlay" />
         <div className="hero-grid" />
         <div className="container hero-content">
           <motion.div initial={{opacity: 0, y: 22}} animate={{opacity: 1, y: 0}} transition={{duration: 0.6}}>
             <p className="eyebrow"><span /> Technology. Creativity. Energy.</p>
-            <h1>Powering Businesses<br />Through Technology,<br /><span>Creativity &amp; Clean Energy.</span></h1>
-            <p className="hero-description">We help individuals and businesses move forward with digital solutions, creative services and solar energy enquiry support.</p>
+            <h1>Digital &amp; Energy<br />Solutions for a <span>Smarter Future.</span></h1>
+            <p className="hero-description">We help businesses grow with modern websites, e-commerce platforms, custom applications and solar energy solutions. From startups and retail stores to growing enterprises and homeowners, AURZIVO brings your digital and energy goals together.</p>
             <div className="hero-actions">
-              <Link className="button button-green" to="/digital">Explore our services <ArrowRight size={17} /></Link>
-              <Link className="button button-outline" to="/contact">Get a free consultation</Link>
+              <Link className="button button-green" to="/digital">Explore Digital Services <ArrowRight size={17} /></Link>
+              <Link className="button button-blue" to="/energy">Explore Solar Solutions <ArrowRight size={17} /></Link>
+              <Link className="button button-outline" to="/contact">Get a Free Consultation</Link>
             </div>
             <div className="hero-points">
-              <span><Leaf size={17} /> Energy enquiry support</span>
-              <span><Zap size={17} /> Practical technology</span>
-              <span><Check size={17} /> Clear communication</span>
+              <span><AppWindow size={17} /> Websites &amp; e-commerce</span>
+              <span><Store size={17} /> Applications for every industry</span>
+              <span><Sun size={17} /> Solar enquiries</span>
             </div>
           </motion.div>
         </div>
@@ -68,16 +121,19 @@ export default function Home() {
         <div className="container">
           <div className="section-title">
             <div><p className="eyebrow eyebrow-dark"><span /> Two divisions. One vision.</p><h2>Solutions for a <span>changing world.</span></h2></div>
-            <p>Your vision. Our solutions. Explore our digital services and partner-led solar enquiry support.</p>
+            <p>Your vision. Our solutions. Explore digital services and solar enquiries for homes and businesses.</p>
           </div>
           <div className="division-grid">
-            {solutionCards.map(({title, tagline, description, image, icon: Icon, href, action}, index) => (
+            {solutionCards.map(({title, tagline, description, image, imageAlt, icon: Icon, href, action, services}, index) => (
               <motion.article className="division-card" key={title} initial={{opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}} viewport={{once: true}} transition={{delay: index * 0.08}}>
-                <img src={image} alt="" loading="lazy" />
+                <img src={image} alt={imageAlt} loading="lazy" />
                 <div className="division-shade" />
                 <span className="division-icon"><Icon size={25} aria-hidden="true" /></span>
                 <div className="division-copy">
-                  <p>{tagline}</p><h3>{title}</h3><span>{description}</span>
+                  <p>{tagline}</p><h3>{title}</h3><p className="division-description">{description}</p>
+                  <ul className="division-services">
+                    {services.map((service) => <li key={service}><Check size={14} aria-hidden="true" />{service}</li>)}
+                  </ul>
                   <Link to={href}>{action} <ArrowRight size={16} aria-hidden="true" /></Link>
                 </div>
               </motion.article>
@@ -86,42 +142,60 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section-wrap industries-section">
+        <div className="container">
+          <div className="section-title">
+            <div><p className="eyebrow eyebrow-dark"><span /> Industries we serve</p><h2>Solutions shaped around <span>your industry.</span></h2></div>
+            <p>Flexible digital and energy solutions for businesses at every stage.</p>
+          </div>
+          <motion.div className="industries-grid" {...scrollRevealProps}>
+            {industries.map(({name, description, icon: Icon}) => (
+              <article className="industry-card" key={name}>
+                <span><Icon size={21} aria-hidden="true" /></span>
+                <h3>{name}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
       <section className="section-wrap service-overview-section">
         <div className="container">
           <div className="section-title">
-            <div><p className="eyebrow eyebrow-dark"><span /> What we do</p><h2>One team for a range of <span>practical needs.</span></h2></div>
-            <Link className="text-link" to="/digital">View all digital services <ArrowRight size={16} /></Link>
+            <div><p className="eyebrow eyebrow-dark"><span /> Digital &amp; solar solutions</p><h2>Built for <span>every business.</span></h2></div>
+            <p>From real-estate platforms to gym, grocery and retail websites and apps—alongside solar enquiries for homes and businesses. <Link className="text-link" to="/digital">Explore digital services <ArrowRight size={16} /></Link></p>
           </div>
-          <div className="overview-grid">
+          <motion.div className="overview-grid" {...scrollRevealProps}>
             {[...digitalCategories.slice(0, 4), energyCategories[0]].map(({title, description, icon: Icon}, index) => (
               <Link className="overview-item" to={index === 4 ? '/energy' : '/digital'} key={title}>
                 <span><Icon size={21} aria-hidden="true" /></span><div><h3>{title}</h3><p>{description}</p></div><ArrowRight size={17} aria-hidden="true" />
               </Link>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <section className="section-wrap why-section">
         <div className="container">
           <div className="section-title"><div><p className="eyebrow eyebrow-dark"><span /> Why AURZIVO</p><h2>Built around your <span>next step.</span></h2></div><p>We bring a broad set of services together while keeping scope and next steps clear.</p></div>
-          <div className="why-grid">
+          <motion.div className="why-grid" {...scrollRevealProps}>
             {[
-              ['Cross-discipline thinking', 'Digital, creative and energy enquiries can start in one place.'],
-              ['Clear project scope', 'Discuss your goals and requirements before deciding on an approach.'],
-              ['Practical solutions', 'Explore services shaped around your business and project needs.'],
-              ['Transparent coordination', 'Solar requirements are handled with an installation partner, with no unsupported promises.'],
+              ['One Brand, Multiple Solutions', 'Bring digital projects and solar enquiries together with AURZIVO.'],
+              ['Modern & Reliable Technology', 'Build with current web and application technologies.'],
+              ['Business-Focused Approach', 'Shape each project around your goals, customers and workflows.'],
+              ['Dedicated Customer Support', 'Get clear communication from enquiry through project discussions.'],
             ].map(([title, text], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{text}</p></article>)}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       <section className="section-wrap about-preview-section">
         <div className="container about-preview">
-          <div className="about-preview-image">
+          <motion.div className="about-preview-image" {...scrollRevealProps}>
             <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="A bright collaborative workspace" loading="lazy" />
             <div className="image-note"><Workflow size={19} /> Your vision. Our solutions.</div>
-          </div>
+          </motion.div>
           <div>
             <p className="eyebrow"><span /> About AURZIVO</p>
             <h2>Helping ideas become <span>real solutions.</span></h2>
@@ -135,13 +209,13 @@ export default function Home() {
       <section className="section-wrap process-section">
         <div className="container">
           <div className="section-title"><div><p className="eyebrow eyebrow-dark"><span /> How we work</p><h2>A clear path from idea to <span>next step.</span></h2></div></div>
-          <div className="process-grid">
+          <motion.div className="process-grid" {...scrollRevealProps}>
             {[
               ['01', 'Understand', 'We listen to your requirements, goals and constraints.'],
               ['02', 'Shape the plan', 'We discuss a practical approach and clarify the scope.'],
-              ['03', 'Deliver or coordinate', 'Digital and creative work is scoped with you; solar work is coordinated with an installation partner.'],
+              ['03', 'Deliver or coordinate', 'Digital work is scoped with you; solar enquiries proceed through consultation and site assessment.'],
             ].map(([number, title, text]) => <article className="process-card" key={number}><span>{number}</span><h3>{title}</h3><p>{text}</p></article>)}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -149,9 +223,9 @@ export default function Home() {
         <div className="container">
           <div className="section-title"><div><p className="eyebrow eyebrow-dark"><span /> Selected concepts</p><h2>Ideas in <span>progress.</span></h2></div><Link className="text-link" to="/work">Explore sample work <ArrowRight size={16} /></Link></div>
           <p className="demo-disclaimer">These are illustrative demo concepts, not completed customer projects.</p>
-          <div className="portfolio-preview-grid">
+          <motion.div className="portfolio-preview-grid" {...scrollRevealProps}>
             {featuredSamples.map((sample) => <Link className="portfolio-preview-card" key={sample.title} to="/work"><img src={sample.image} alt="" loading="lazy" /><span>{sample.category}</span><h3>{sample.title}</h3></Link>)}
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -162,7 +236,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-cta"><div className="container"><p className="eyebrow"><span /> YOUR VISION. OUR SOLUTIONS.</p><h2>Let’s build something <span>great together.</span></h2><p>Tell us what you’re planning. We’ll help you find the right next step.</p><Link className="button button-green" to="/contact">Start an enquiry <ArrowRight size={17} /></Link></div></section>
+      <section className="home-cta">
+        <div className="container">
+          <p className="eyebrow"><span /> YOUR VISION. OUR SOLUTIONS.</p>
+          <h2>Let&apos;s Build Something <span>Better Together.</span></h2>
+          <p>Have a digital project or solar requirement? Let&apos;s discuss how AURZIVO can help.</p>
+          <div className="home-cta-actions">
+            <Link className="button button-green" to="/contact">Start Your Project <ArrowRight size={17} /></Link>
+            <Link className="button button-outline" to="/digital">Explore Our Services</Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

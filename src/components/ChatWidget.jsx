@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {MessageCircle, Send, Sparkles, X} from 'lucide-react';
+import {Send, Sparkles, X} from 'lucide-react';
 import {CONTACT_EMAIL, createWhatsAppUrl} from '../data/site.js';
 
 const initialMessage = 'Hi! I’m AURZIVO’s virtual assistant. Ask me about our digital services or solar enquiries.';
@@ -77,7 +77,7 @@ export default function ChatWidget() {
         </section>
       )}
       <button className="chat-launcher" type="button" aria-label={open ? 'Close AI chat' : 'Open AI chat'} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        {open ? <X size={22} /> : <><MessageCircle size={21} /><span>Ask AI</span></>}
+        {open ? <X size={22} /> : <><Sparkles size={21} aria-hidden="true" /><span>Ask AI</span></>}
       </button>
     </div>
   );

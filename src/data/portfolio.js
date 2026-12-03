@@ -20,12 +20,6 @@ export const portfolioSamples = [
     imageAlt: 'Red athletic shoe photographed as a product concept',
   },
   {
-    title: 'Brand Film Concept',
-    category: 'Video Production',
-    image: 'https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=960&q=80',
-    imageAlt: 'Video production equipment for a brand film concept',
-  },
-  {
     title: 'Social Campaign Concept',
     category: 'Social Media Campaigns',
     image: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=960&q=80',
