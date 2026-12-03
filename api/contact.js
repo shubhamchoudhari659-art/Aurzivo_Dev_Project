@@ -10,6 +10,23 @@ function escapeHtml(value) {
   })[character]);
 }
 
+const emailBrandHeader = `
+<tr>
+  <td style="padding:24px 28px;background:#0b1f33;border-bottom:4px solid #06b6d4;">
+    <table role="presentation" cellspacing="0" cellpadding="0">
+      <tr>
+        <td style="padding-right:14px;vertical-align:middle;">
+          <img src="https://aurzivo.com/aurzivo-mark.svg" alt="AURZIVO logo" width="44" height="44" style="display:block;width:44px;height:44px;border:0;border-radius:10px;" />
+        </td>
+        <td style="vertical-align:middle;">
+          <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:2px;">AURZIVO</div>
+          <div style="margin-top:5px;color:#cbd5e1;font-size:13px;">Digital &amp; Energy Solutions</div>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>`;
+
 export default async function handler(req, res, environment) {
   const runtimeEnv = environment || process.env;
 
@@ -92,12 +109,7 @@ export default async function handler(req, res, environment) {
 <html lang="en">
   <body style="margin:0;padding:24px 12px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-      <tr>
-        <td style="padding:24px 28px;background:#0b1f33;border-bottom:4px solid #06b6d4;">
-          <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:2px;">AURZIVO</div>
-          <div style="margin-top:5px;color:#cbd5e1;font-size:13px;">Digital &amp; Energy Solutions</div>
-        </td>
-      </tr>
+      ${emailBrandHeader}
       <tr>
         <td style="padding:28px;">
           <div style="color:#0e7490;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Website enquiry</div>
@@ -176,12 +188,7 @@ export default async function handler(req, res, environment) {
 <html lang="en">
   <body style="margin:0;padding:24px 12px;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">
     <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;">
-      <tr>
-        <td style="padding:24px 28px;background:#0b1f33;border-bottom:4px solid #06b6d4;">
-          <div style="color:#ffffff;font-size:20px;font-weight:700;letter-spacing:2px;">AURZIVO</div>
-          <div style="margin-top:5px;color:#cbd5e1;font-size:13px;">Digital &amp; Energy Solutions</div>
-        </td>
-      </tr>
+      ${emailBrandHeader}
       <tr>
         <td style="padding:30px 28px;">
           <h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:#0f172a;">Thanks for reaching out, ${escapeHtml(name)}!</h1>
