@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ArrowRight, ArrowUpRight, Check, CreditCard, LayoutDashboard, Minus, Plus, Search, Smartphone, Users} from 'lucide-react';
 import {Link, useParams} from 'react-router-dom';
+import DemoPageScrollReveal from '../../components/DemoPageScrollReveal.jsx';
 
 const demos = {
   'business-website': {
@@ -254,6 +255,7 @@ export default function DigitalServiceDemo() {
 
   return (
     <main className={`digital-service-demo digital-service-demo-${demo.kind}`} style={{'--service-demo-accent': demo.accent}}>
+      <DemoPageScrollReveal>
       <nav className="digital-demo-nav"><Link to="/digital" className="digital-demo-back">← Digital services</Link><span>{demo.brand}</span><Link to="/contact">Discuss a project <ArrowUpRight /></Link></nav>
       <header className="digital-demo-hero">
         <div className="digital-demo-copy"><p>{demo.category}</p><h1>{demo.title}</h1><span>{demo.description}</span><div><a className="digital-demo-primary" href="#service-demo-preview">Explore concept <ArrowRight /></a><Link to="/contact">Build something like this <ArrowUpRight /></Link></div><small>Concept demo · Every detail can be tailored to your business</small></div>
@@ -273,6 +275,7 @@ export default function DigitalServiceDemo() {
         <ul>{demo.features.map((feature) => <li key={feature}><Check />{feature}</li>)}</ul>
       </section>
       <section className="digital-demo-cta"><div><small>YOUR NEXT DIGITAL PROJECT</small><h2>Like this direction?</h2><p>Tell us what you’re building. We’ll shape the right solution around your goals.</p></div><Link to="/contact">Start a conversation <ArrowRight /></Link></section>
+      </DemoPageScrollReveal>
     </main>
   );
 }

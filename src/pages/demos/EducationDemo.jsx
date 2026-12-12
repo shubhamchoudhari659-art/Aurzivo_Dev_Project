@@ -1,6 +1,7 @@
 import {useMemo, useState} from 'react';
 import {ArrowRight, BookOpen, Clock3, Menu, Search, Star, Users, X} from 'lucide-react';
 import {Link} from 'react-router-dom';
+import DemoPageScrollReveal from '../../components/DemoPageScrollReveal.jsx';
 
 const courses = [
   {title: 'Product Design Fundamentals', category: 'Design', duration: '8 weeks', students: '1.8k', rating: '4.9', level: 'Beginner', description: 'Go from first sketch to a polished, user-tested digital experience.', image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=84'},
@@ -23,6 +24,7 @@ export default function EducationDemo() {
 
   return (
     <main className="education-demo demo-page">
+      <DemoPageScrollReveal>
       <nav className="education-nav" aria-label="Education demo navigation">
         <Link className="education-brand" to="/demos/education"><span>N</span><b>NORTHSTAR<br /><small>LEARNING</small></b></Link>
         <button type="button" aria-label="Toggle menu" onClick={() => setNavOpen((open) => !open)}>{navOpen ? <X /> : <Menu />}</button>
@@ -81,6 +83,7 @@ export default function EducationDemo() {
       <section className="education-about" id="education-about"><BookOpen /><div><p>FOR ORGANISATIONS</p><h2>Build capability across your team.</h2></div><a href="#education-courses">Discuss a Learning Plan <ArrowRight /></a></section>
       {enrolled.length > 0 && <p className="education-enrollment-status" role="status">{enrolled.length} {enrolled.length === 1 ? 'course' : 'courses'} in your learning plan: {enrolled.join(', ')}.</p>}
       <Link className="demo-back-link education-back" to="/#website-demos">← Back to AURZIVO demos</Link>
+      </DemoPageScrollReveal>
     </main>
   );
 }

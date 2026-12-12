@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ArrowRight, CalendarDays, HeartPulse, Menu, Phone, ShieldCheck, Stethoscope, X} from 'lucide-react';
 import {Link} from 'react-router-dom';
+import DemoPageScrollReveal from '../../components/DemoPageScrollReveal.jsx';
 
 const specialists = [
   ['General Medicine', 'Everyday care for the whole family', '12 doctors'],
@@ -20,6 +21,7 @@ export default function HealthcareDemo() {
 
   return (
     <main className="health-demo demo-page">
+      <DemoPageScrollReveal>
       <nav className="health-nav" aria-label="Healthcare demo navigation">
         <Link className="health-brand" to="/demos/healthcare"><span><HeartPulse /></span><div><b>ARC</b><small>MEDICAL CENTRE</small></div></Link>
         <button type="button" aria-label="Toggle menu" onClick={() => setNavOpen((open) => !open)}>{navOpen ? <X /> : <Menu />}</button>
@@ -32,6 +34,7 @@ export default function HealthcareDemo() {
       <section className="health-appointment" id="health-appointment"><div><p>REQUEST AN APPOINTMENT</p><h2>{requested ? 'Request received.' : 'Let us find the right care.'}</h2></div>{requested ? <p className="health-requested" role="status">Your {visitType.toLowerCase()} request for {selectedSpeciality} {appointmentTime ? `at ${appointmentTime}` : ''} is with our care coordinator. We’ll be in touch to confirm.</p> : <form onSubmit={(event) => {event.preventDefault(); setRequested(true);}}><label>Full name<input name="name" required placeholder="Enter your name" /></label><label>Phone number<input name="phone" type="tel" required placeholder="+91" /></label><label>Speciality<select value={selectedSpeciality} onChange={(event) => {setSelectedSpeciality(event.target.value); setAppointmentTime('');}} required><option value="">Select speciality</option>{specialists.map(([name]) => <option key={name}>{name}</option>)}</select></label><label>Visit type<select value={visitType} onChange={(event) => setVisitType(event.target.value)}><option>In clinic</option><option>Video consultation</option></select></label><button type="submit">Request Appointment <ArrowRight /></button></form>}</section>
       <div className="health-id" id="health-care"><b>ARC Medical Centre</b><span>Baner, Pune · Open 24 hours</span></div>
       <Link className="demo-back-link" to="/#website-demos">← Back to AURZIVO demos</Link>
+      </DemoPageScrollReveal>
     </main>
   );
 }

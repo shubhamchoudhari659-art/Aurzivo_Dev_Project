@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ArrowRight, CalendarDays, Clock3, MapPin, Menu, Minus, Plus, Users, X} from 'lucide-react';
 import {Link} from 'react-router-dom';
+import DemoPageScrollReveal from '../../components/DemoPageScrollReveal.jsx';
 
 const menuItems = [
   ['Smoked Burrata', 'Heirloom tomato, basil oil, sourdough', '₹620', 'Small plates'],
@@ -23,6 +24,7 @@ export default function RestaurantDemo() {
 
   return (
     <main className="restaurant-demo demo-page">
+      <DemoPageScrollReveal>
       <nav className="restaurant-nav" aria-label="Restaurant demo navigation">
         <Link className="restaurant-brand" to="/demos/restaurant"><small>FINE DINING · PUNE</small><b>EMBER</b></Link>
         <button type="button" aria-label="Toggle menu" onClick={() => setNavOpen((open) => !open)}>{navOpen ? <X /> : <Menu />}</button>
@@ -39,6 +41,7 @@ export default function RestaurantDemo() {
       <section className="restaurant-reserve" id="restaurant-reserve"><div><p>RESERVATIONS</p><h2>Your table awaits.</h2></div><div className="restaurant-reservation-card">{reserved ? <p className="restaurant-reserved" role="status">Your {occasion.toLowerCase()} request for {guests} {guests === 1 ? 'guest' : 'guests'} has been received. We’ll confirm your table shortly.</p> : <><label><CalendarDays /><span>Date</span><input type="date" defaultValue="2026-12-18" /></label><label><Clock3 /><span>Time</span><select defaultValue="19:30"><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></label><label className="restaurant-occasion"><span>Occasion</span><select value={occasion} onChange={(event) => setOccasion(event.target.value)}><option>Dinner</option><option>Birthday</option><option>Anniversary</option><option>Private dining</option></select></label><div className="restaurant-guests"><Users /><span>Guests</span><button type="button" aria-label="Remove guest" onClick={() => setGuests((value) => Math.max(1, value - 1))}><Minus /></button><b>{guests}</b><button type="button" aria-label="Add guest" onClick={() => setGuests((value) => Math.min(12, value + 1))}><Plus /></button></div><button type="button" onClick={() => setReserved(true)}>Find a Table <ArrowRight /></button></>} </div></section>
       <footer className="restaurant-address"><MapPin /><b>Ember Dining</b><span>Law College Road, Pune</span></footer>
       <Link className="demo-back-link" to="/#website-demos">← Back to AURZIVO demos</Link>
+      </DemoPageScrollReveal>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import {useMemo, useState} from 'react';
 import {ArrowRight, Heart, Minus, Plus, Search, ShoppingBag, Trash2, X} from 'lucide-react';
 import {Link} from 'react-router-dom';
+import DemoPageScrollReveal from '../../components/DemoPageScrollReveal.jsx';
 
 const products = [
   {name: 'Sculpt Leather Bag', category: 'Bags', price: 4290, featured: true, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=84'},
@@ -40,6 +41,7 @@ export default function EcommerceDemo() {
 
   return (
     <main className="shop-demo demo-page">
+      <DemoPageScrollReveal>
       <nav className="shop-demo-nav" aria-label="E-commerce demo navigation"><Link className="shop-demo-brand" to="/demos/ecommerce">NŌVA</Link><div><a href="#shop-new">New</a><a href="#shop-products">Women</a><a href="#shop-products">Men</a><a href="#shop-products">Objects</a></div><div className="shop-demo-actions"><button type="button" aria-label={searchOpen ? 'Close product search' : 'Search products'} aria-expanded={searchOpen} onClick={() => setSearchOpen((open) => !open)}><Search /></button><button type="button" aria-label="Shopping bag" onClick={() => setCartOpen(true)}><ShoppingBag /><b>{cart.reduce((sum, item) => sum + item.quantity, 0)}</b></button></div></nav>
       <header className="shop-demo-hero" id="shop-new"><div className="shop-demo-hero-copy"><p>THE NEW FORM <span /> SPRING / 2026</p><h1>Quiet luxury.<br /><em>Bold character.</em></h1><span>Considered essentials, designed to be worn and loved for years.</span><a href="#shop-products">Discover the collection <ArrowRight /></a><small>Complimentary delivery on orders over ₹3,000</small></div><div className="shop-demo-hero-image"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=88" alt="Premium modern fashion store" fetchPriority="high" /><span>01 / 04</span><b>OBJECTS FOR<br />EVERYDAY LIVING</b></div></header>
       {searchOpen && <form className="shop-search-bar" onSubmit={(event) => {event.preventDefault(); document.querySelector('#shop-products')?.scrollIntoView({behavior: 'smooth'});}}><Search aria-hidden="true" /><input autoFocus aria-label="Search products" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search the collection" /><button type="button" onClick={() => {setQuery(''); setSearchOpen(false);}}>Close</button></form>}
@@ -47,6 +49,7 @@ export default function EcommerceDemo() {
       <section className="shop-demo-benefits"><div><b>01</b><span><strong>Complimentary delivery</strong><small>On orders over ₹3,000</small></span></div><div><b>02</b><span><strong>Easy returns</strong><small>Within 14 days</small></span></div><div><b>03</b><span><strong>Personal assistance</strong><small>Our style team is here</small></span></div></section>
       <Link className="demo-back-link shop-back" to="/#website-demos">← Back to AURZIVO demos</Link>
       {cartOpen && <div className="shop-cart-overlay" role="presentation" onMouseDown={() => setCartOpen(false)}><aside className="shop-cart" role="dialog" aria-modal="true" aria-label="Shopping bag" onMouseDown={(event) => event.stopPropagation()}><div className="shop-cart-heading"><h2>Your bag <span>{cart.length}</span></h2><button type="button" aria-label="Close bag" onClick={() => setCartOpen(false)}><X /></button></div>{cart.length === 0 ? <p className="shop-cart-empty">Your bag is waiting.</p> : <div className="shop-cart-items">{cart.map((item) => <article key={item.name}><img src={item.image} alt="" /><div><h3>{item.name}</h3><strong>₹{item.price.toLocaleString('en-IN')}</strong><div><button type="button" aria-label="Decrease quantity" onClick={() => changeQuantity(item.name, -1)}><Minus /></button><span>{item.quantity}</span><button type="button" aria-label="Increase quantity" onClick={() => changeQuantity(item.name, 1)}><Plus /></button><button type="button" aria-label="Remove item" onClick={() => setCart((current) => current.filter((cartItem) => cartItem.name !== item.name))}><Trash2 /></button></div></div></article>)}</div>}<div className="shop-cart-total"><span>Subtotal</span><strong>₹{total.toLocaleString('en-IN')}</strong></div>{checkoutNotice && <p className="shop-checkout-notice" role="status">Demo checkout only — no payment will be taken.</p>}<button className="shop-checkout" type="button" onClick={() => setCheckoutNotice(true)}>Continue to checkout <ArrowRight /></button></aside></div>}
+      </DemoPageScrollReveal>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {ArrowRight, CalendarDays, Check, Clock3, MapPin, Menu, Play, X} from 'lucide-react';
 import {Link} from 'react-router-dom';
+import DemoPageScrollReveal from '../../components/DemoPageScrollReveal.jsx';
 
 const classes = [
   {
@@ -124,6 +125,7 @@ export default function GymDemo() {
 
   return (
     <main className="gym-demo demo-page">
+      <DemoPageScrollReveal>
       <nav className="gym-demo-nav" aria-label="Gym demo navigation">
         <Link className="gym-demo-brand" to="/demos/gym"><span>V</span><b>VOLT</b></Link>
         <button type="button" aria-label="Toggle menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
@@ -176,6 +178,7 @@ export default function GymDemo() {
       </section>
       <div className="gym-demo-address"><MapPin /> <b>VOLT Studio</b><span>Central Pune</span><CalendarDays /> <span>Open daily, 6 AM - 10 PM</span></div>
       <Link className="demo-back-link" to="/#website-demos">← Back to AURZIVO demos</Link>
+      </DemoPageScrollReveal>
     </main>
   );
 }

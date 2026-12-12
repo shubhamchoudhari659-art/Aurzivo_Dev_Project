@@ -1,6 +1,7 @@
 import {useState} from 'react';
 import {ArrowRight, Bath, BedDouble, Building2, Heart, MapPin, Menu, Ruler, X} from 'lucide-react';
 import {Link} from 'react-router-dom';
+import DemoPageScrollReveal from '../../components/DemoPageScrollReveal.jsx';
 
 const properties = [
   {name: 'Azure Residence', location: 'Baner, Pune', type: 'Contemporary apartment', category: 'Apartment', listing: 'Buy', priceValue: 28500000, price: '₹2.85 Cr', beds: 3, baths: 3, area: '1,920 sq ft', description: 'A light-filled home with considered details and quiet city views.', image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=84'},
@@ -37,6 +38,7 @@ export default function RealEstateDemo() {
 
   return (
     <main className="estate-demo demo-page">
+      <DemoPageScrollReveal>
       <nav className="estate-demo-nav" aria-label="Real estate demo navigation">
         <Link className="estate-demo-brand" to="/demos/real-estate"><span>A</span><b>ATELIER ESTATE</b></Link>
         <button type="button" aria-label="Toggle menu" onClick={() => setMenuOpen((open) => !open)}>{menuOpen ? <X /> : <Menu />}</button>
@@ -65,6 +67,7 @@ export default function RealEstateDemo() {
       <section className="estate-demo-about" id="estate-about"><div><p>THE ATELIER APPROACH</p><h2>Property is personal.</h2></div><p>We combine local intelligence, thoughtful curation and discreet advisory to help you find a home that feels entirely your own.</p></section>
       <section className="estate-demo-contact" id="estate-contact"><Building2 /><div><p>PRIVATE VIEWING</p><h2>{requestSent ? 'Your request is noted.' : selectedProperty ? `Enquire about ${selectedProperty}` : 'Find something exceptional?'}</h2>{requestSent && <small role="status">A property advisor will follow up to discuss the next step.</small>}</div><button type="button" onClick={() => setRequestSent(true)}>{requestSent ? 'Request received' : 'Request a Call'} <ArrowRight /></button></section>
       <Link className="demo-back-link estate-back" to="/#website-demos">← Back to AURZIVO demos</Link>
+      </DemoPageScrollReveal>
     </main>
   );
 }
