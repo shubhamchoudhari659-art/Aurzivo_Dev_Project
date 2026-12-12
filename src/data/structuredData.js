@@ -1,4 +1,4 @@
-import {CONTACT_EMAIL, SITE_URL, WHATSAPP_NUMBER} from './site.js';
+import {CONTACT_EMAIL, normalizeSitePath, SITE_URL, WHATSAPP_NUMBER} from './site.js';
 import {getDocumentTitle, SOCIAL_IMAGE} from './seoPages.js';
 
 const organizationId = `${SITE_URL}/#organization`;
@@ -13,19 +13,21 @@ const routeLabels = {
 };
 
 function getBreadcrumbSchema(path, title) {
-  if (!path || path === '/') return null;
+  const normalizedPath = normalizeSitePath(path);
+  const routePath = normalizedPath === '/' ? '/' : normalizedPath.slice(0, -1);
+  if (routePath === '/') return null;
 
   const items = [{name: 'Home', url: `${SITE_URL}/`}];
-  if (path.startsWith('/insights/')) {
-    items.push({name: 'Insights', url: `${SITE_URL}/insights`});
-    items.push({name: title, url: `${SITE_URL}${path}`});
+  if (routePath.startsWith('/insights/')) {
+    items.push({name: 'Insights', url: `${SITE_URL}/insights/`});
+    items.push({name: title, url: `${SITE_URL}${normalizedPath}`});
   } else {
-    items.push({name: routeLabels[path] || title, url: `${SITE_URL}${path}`});
+    items.push({name: routeLabels[routePath] || title, url: `${SITE_URL}${normalizedPath}`});
   }
 
   return {
     '@type': 'BreadcrumbList',
-    '@id': `${SITE_URL}${path}#breadcrumb`,
+    '@id': `${SITE_URL}${normalizedPath}#breadcrumb`,
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -38,7 +40,7 @@ function getBreadcrumbSchema(path, title) {
 export function buildStructuredData({title, description, path = '/', type = 'website', schemaType, articleSection, noindex = false}) {
   if (noindex) return null;
 
-  const normalizedPath = path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}`;
+  const normalizedPath = normalizeSitePath(path);
   const pageUrl = `${SITE_URL}${normalizedPath}`;
   const pageTitle = getDocumentTitle(title);
   const organization = {

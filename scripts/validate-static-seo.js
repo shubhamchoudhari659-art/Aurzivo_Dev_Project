@@ -3,7 +3,7 @@ import {readFile, readdir} from 'node:fs/promises';
 import {resolve, relative} from 'node:path';
 import {insightPosts} from '../src/data/insights.js';
 import {SEO_PAGES, getDocumentTitle} from '../src/data/seoPages.js';
-import {SITE_URL} from '../src/data/site.js';
+import {normalizeSitePath, SITE_URL} from '../src/data/site.js';
 
 const root = process.cwd();
 const outputDirectory = resolve(root, 'dist');
@@ -67,7 +67,7 @@ for (const page of indexablePages) {
   assert.ok(description, `${page.path} should have a description`);
   assert.ok(canonical, `${page.path} should have a canonical URL`);
   assert.equal(robots, 'index,follow,max-image-preview:large', `${page.path} should be indexable`);
-  assert.equal(canonical, `${SITE_URL}${page.path === '/' ? '/' : page.path}`, `${page.path} canonical should match its route`);
+  assert.equal(canonical, `${SITE_URL}${normalizeSitePath(page.path)}`, `${page.path} canonical should match its route`);
   assert.ok(html.includes('id="root"></div>') === false, `${page.path} should contain prerendered React content`);
 
   titles.add(title);

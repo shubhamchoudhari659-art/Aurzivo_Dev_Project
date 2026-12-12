@@ -14,6 +14,19 @@ const digitalFaqs = [
   ['How do I get a project estimate?', <>Share your goals, requirements and preferred timeline through the <Link to="/contact">project enquiry form</Link>. An estimate depends on the agreed scope.</>],
 ];
 
+const digitalServiceDemos = {
+  'Business Website Development': '/demos/digital/business-website',
+  'Real Estate Website Development': '/demos/real-estate',
+  'E-commerce Website Development': '/demos/ecommerce',
+  'Landing Page Development': '/demos/digital/landing-page',
+  'Portfolio Website': '/demos/digital/portfolio-website',
+  'Custom Software Development': '/demos/digital/custom-software',
+  'CRM Development': '/demos/digital/crm',
+  'Billing & Inventory Systems': '/demos/digital/billing-inventory',
+  'Web Application Development': '/demos/digital/web-application',
+  'Mobile App Development': '/demos/digital/mobile-app',
+};
+
 export default function Digital() {
   return (
     <>
@@ -39,7 +52,7 @@ export default function Digital() {
                   <div className="category-banner-shade" />
                   <div className="category-heading"><span className="category-icon"><Icon size={22} aria-hidden="true" /></span><div><p>0{index + 1} / DIGITAL</p><h2>{category.title}</h2><span>{category.description}</span></div></div>
                 </motion.div>
-                <motion.div className="service-grid" {...scrollRevealProps}>{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, digitalServiceIcons[service[0]]]} category={category.title} division="DIGITAL" />)}</motion.div>
+                <motion.div className="service-grid" {...scrollRevealProps}>{category.services.map((service) => <ServiceCard key={service[0]} service={[...service, digitalServiceIcons[service[0]]]} category={category.title} division="DIGITAL" demoTo={digitalServiceDemos[service[0]]} />)}</motion.div>
               </div>
             </section>
           );

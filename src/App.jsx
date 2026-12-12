@@ -16,6 +16,13 @@ import InsightArticle from './pages/InsightArticle.jsx';
 import Insights from './pages/Insights.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Portfolio from './pages/Portfolio.jsx';
+import GymDemo from './pages/demos/GymDemo.jsx';
+import RealEstateDemo from './pages/demos/RealEstateDemo.jsx';
+import EcommerceDemo from './pages/demos/EcommerceDemo.jsx';
+import RestaurantDemo from './pages/demos/RestaurantDemo.jsx';
+import HealthcareDemo from './pages/demos/HealthcareDemo.jsx';
+import EducationDemo from './pages/demos/EducationDemo.jsx';
+import DigitalServiceDemo from './pages/demos/DigitalServiceDemo.jsx';
 
 export default function App() {
   const location = useLocation();
@@ -47,6 +54,13 @@ export default function App() {
                   <Route path="/insights" element={<Insights />} />
                   <Route path="/insights/:slug" element={<InsightArticle />} />
                   <Route path="/contact" element={<Contact />} />
+                  <Route path="/demos/gym" element={<GymDemo />} />
+                  <Route path="/demos/real-estate" element={<RealEstateDemo />} />
+                  <Route path="/demos/ecommerce" element={<EcommerceDemo />} />
+                  <Route path="/demos/restaurant" element={<RestaurantDemo />} />
+                  <Route path="/demos/healthcare" element={<HealthcareDemo />} />
+                  <Route path="/demos/education" element={<EducationDemo />} />
+                  <Route path="/demos/digital/:serviceId" element={<DigitalServiceDemo />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </motion.div>

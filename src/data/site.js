@@ -4,6 +4,11 @@ export const WHATSAPP_NUMBER = '918329806085';
 export const WHATSAPP_DISPLAY = '+91 83298 06085';
 export const LOCATION = 'Pune, Maharashtra, India';
 
+export function normalizeSitePath(path = '') {
+  const segments = String(path).replace(/^\/+|\/+$/g, '');
+  return segments ? `/${segments}/` : '/';
+}
+
 export function createPhoneUrl() {
   return `tel:+${WHATSAPP_NUMBER}`;
 }

@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {SITE_URL} from '../data/site.js';
+import {normalizeSitePath, SITE_URL} from '../data/site.js';
 import {getDocumentTitle, SOCIAL_IMAGE} from '../data/seoPages.js';
 import {buildStructuredData} from '../data/structuredData.js';
 
@@ -20,7 +20,7 @@ function setMeta(attribute, key, content) {
 export default function SEO({title, description, path = '', type = 'website', schemaType, articleSection, noindex = false}) {
   useEffect(() => {
     const pageTitle = getDocumentTitle(title);
-    const normalizedPath = path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}`;
+    const normalizedPath = normalizeSitePath(path);
     const pageUrl = `${SITE_URL}${normalizedPath}`;
     document.title = pageTitle;
     setMeta('name', 'description', description);

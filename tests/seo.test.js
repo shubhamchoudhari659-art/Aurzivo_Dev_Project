@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import {isComingSoonEnabled} from '../src/data/comingSoon.js';
 import {insightPosts} from '../src/data/insights.js';
 import {COMING_SOON_PAGE, SEO_PAGES} from '../src/data/seoPages.js';
-import {CONTACT_EMAIL} from '../src/data/site.js';
+import {CONTACT_EMAIL, normalizeSitePath, SITE_URL} from '../src/data/site.js';
 import {buildStructuredData} from '../src/data/structuredData.js';
 import {digitalCategories, energyCategories} from '../src/data/services.js';
 
@@ -28,8 +28,8 @@ test('sitemap lists public routes and every insight article exactly once', () =>
   const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
   const requiredRoutes = ['/', '/digital', '/energy', '/about', '/work', '/contact', '/insights'];
   const expected = [
-    ...requiredRoutes.map((path) => `https://aurzivo.com${path === '/' ? '/' : path}`),
-    ...insightPosts.map(({slug}) => `https://aurzivo.com/insights/${slug}`),
+    ...requiredRoutes.map((path) => `${SITE_URL}${normalizeSitePath(path)}`),
+    ...insightPosts.map(({slug}) => `${SITE_URL}${normalizeSitePath(`/insights/${slug}`)}`),
   ];
 
   assert.deepEqual(locations, expected);
@@ -40,7 +40,8 @@ test('Vercel direct-route rewrites cover every non-root sitemap route', () => {
   const rewrites = new Map(vercel.rewrites.map(({source, destination}) => [source, destination]));
   const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/aurzivo\.com(.*?)<\/loc>/g)]
     .map((match) => match[1] || '/')
-    .filter((path) => path !== '/');
+    .filter((path) => path !== '/')
+    .map((path) => path.replace(/\/$/, ''));
 
   assert.equal(rewrites.size, sitemapPaths.length);
   for (const path of sitemapPaths) {
@@ -109,10 +110,12 @@ test('structured data includes accurate page, service and article entities', () 
     articleSection: insightPosts[0].category,
   });
   const digitalTypes = digital['@graph'].map((node) => node['@type']);
+  const digitalPage = digital['@graph'].find((node) => node['@type'] === 'WebPage');
   const energyService = energy['@graph'].find((node) => node['@type'] === 'Service');
   const articleSchema = article['@graph'].find((node) => node['@type'] === 'BlogPosting');
 
   assert.deepEqual(digitalTypes, ['Organization', 'WebSite', 'BreadcrumbList', 'WebPage', 'Service']);
+  assert.equal(digitalPage.url, `${SITE_URL}/digital/`);
   assert.ok(energyService);
   assert.match(energyService.description, /coordinates solar enquiries/);
   assert.doesNotMatch(energyService.description, /installs solar systems/i);
