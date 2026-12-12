@@ -1,4 +1,4 @@
-import {useEffect} from 'react';
+import {useEffect, useRef} from 'react';
 import {AnimatePresence, MotionConfig, motion} from 'framer-motion';
 import {Route, Routes, useLocation} from 'react-router-dom';
 import ChatWidget from './components/ChatWidget.jsx';
@@ -27,17 +27,36 @@ import DigitalServiceDemo from './pages/demos/DigitalServiceDemo.jsx';
 
 function ScrollToRouteTarget() {
   const {pathname, hash} = useLocation();
+  const previousPathname = useRef(pathname);
 
   useEffect(() => {
-    if (hash) {
+    const routeChanged = previousPathname.current !== pathname;
+    previousPathname.current = pathname;
+
+    if (!hash) {
+      window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+      return undefined;
+    }
+
+    if (routeChanged) {
+      window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    }
+
+    let attempts = 0;
+    let frame;
+    function scrollToHash() {
       const target = document.getElementById(hash.slice(1));
       if (target) {
         target.scrollIntoView();
         return;
       }
+
+      attempts += 1;
+      if (attempts < 120) frame = requestAnimationFrame(scrollToHash);
     }
 
-    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+    frame = requestAnimationFrame(scrollToHash);
+    return () => cancelAnimationFrame(frame);
   }, [pathname, hash]);
 
   return null;
@@ -56,6 +75,7 @@ export default function App() {
         ) : (
           <>
             <Header />
+            <ScrollToRouteTarget />
             <AnimatePresence mode="wait">
               <motion.div
                 key={location.pathname}
@@ -64,7 +84,6 @@ export default function App() {
                 exit={{opacity: 0, y: -6}}
                 transition={{duration: 0.18}}
               >
-                <ScrollToRouteTarget />
                 <Routes location={location}>
                   <Route path="/" element={<Home />} />
                   <Route path="/digital" element={<Digital />} />
