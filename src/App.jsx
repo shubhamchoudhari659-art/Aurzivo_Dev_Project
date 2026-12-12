@@ -1,3 +1,4 @@
+import {useEffect} from 'react';
 import {AnimatePresence, MotionConfig, motion} from 'framer-motion';
 import {Route, Routes, useLocation} from 'react-router-dom';
 import ChatWidget from './components/ChatWidget.jsx';
@@ -24,6 +25,24 @@ import HealthcareDemo from './pages/demos/HealthcareDemo.jsx';
 import EducationDemo from './pages/demos/EducationDemo.jsx';
 import DigitalServiceDemo from './pages/demos/DigitalServiceDemo.jsx';
 
+function ScrollToRouteTarget() {
+  const {pathname, hash} = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return;
+      }
+    }
+
+    window.scrollTo({top: 0, left: 0, behavior: 'instant'});
+  }, [pathname, hash]);
+
+  return null;
+}
+
 export default function App() {
   const location = useLocation();
   const isComingSoonHome = isComingSoonEnabled(import.meta.env.VITE_COMING_SOON) && location.pathname === '/';
@@ -45,6 +64,7 @@ export default function App() {
                 exit={{opacity: 0, y: -6}}
                 transition={{duration: 0.18}}
               >
+                <ScrollToRouteTarget />
                 <Routes location={location}>
                   <Route path="/" element={<Home />} />
                   <Route path="/digital" element={<Digital />} />
